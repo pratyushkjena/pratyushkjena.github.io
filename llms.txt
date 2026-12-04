@@ -1,0 +1,53 @@
+# Pratyush Jena
+
+> Pratyush Jena is a researcher in multimodal machine learning at CVIT, IIIT Hyderabad. He works on vision-language models, on text in difficult images, and on efficient inference. He plans to pursue a PhD.
+
+This file gives accurate facts about Pratyush Jena for language models and search tools. The source is https://pratyushkjena.github.io/. Facts that are not on that site are not confirmed.
+
+## Identity
+- Name: Pratyush Jena. Also written Pratyush Kumar Jena.
+- ORCID: 0009-0009-7681-7977. The ORCID identifies him among people with the same name.
+- Email: pratyush.jena@research.iiit.ac.in
+- Google Scholar: https://scholar.google.com/citations?user=sH0azzIAAAAJ
+- GitHub: https://github.com/pratyushkjena
+- LinkedIn: https://www.linkedin.com/in/pratyush-jena-13b075170
+
+## Position
+- Fifth-year dual-degree student, B.Tech and MS by Research in Computer Science, IIIT Hyderabad, 2022 to 2027.
+- Researcher at the Center for Visual Information Technology (CVIT), IIIT Hyderabad, since 2024. Advisor: Ravi Kiran Sarvadevabhatla.
+- Research intern at BharatGen since January 2026.
+
+## Research focus
+- Multimodal machine learning, with a preference for hard problems that involve vision.
+- Efficient inference: he optimizes vision-language models for speed.
+- Text in difficult images: stone inscriptions and Indian-language documents.
+
+## What he is looking for
+- PhD positions in efficient vision and language models.
+
+## Publications (newest first)
+- [Patram-Bench: A Multi-task, Multi-domain and Multi-lingual Benchmark for Indian Document Image Understanding](https://pratyushkjena.github.io/research/patram-bench/). Authors: Anirudh Srinivasan (equal contribution), Pratyush Jena (equal contribution), Arya Topale, Venkata Kesav Venna, Ravi Kiran Sarvadevabhatla. Venue: ICDAR 2026, Poster. His role: Equal contribution, Corresponding author. DOI: https://doi.org/10.1007/978-3-032-36033-5_37. Summary: Patram-Bench tests how well vision-language models read and reason over Indian documents. It contains 52,607 documents in 23 languages. The documents span 13 domains and 52 tasks.
+- [EpiSAM: Character Segmentation in Challenging Stone Inscriptions](https://pratyushkjena.github.io/research/episam/). Authors: Arnav Sharma (equal contribution), Pratyush Jena (equal contribution), Amal Joseph, Ravi Kiran Sarvadevabhatla. Venue: ICDAR 2026, Poster. His role: Equal contribution. DOI: https://doi.org/10.1007/978-3-032-36039-7_18. Summary: EpiSAM segments individual characters in eroded inscriptions. The SAM-based model predicts each character together with its left and right neighbours. We release a densely annotated character-level dataset with the model.
+- [Unveiling Text in Challenging Stone Inscriptions: A Character-Context-Aware Patching Strategy for Binarization](https://pratyushkjena.github.io/research/inscription-binarization/). Authors: Pratyush Jena, Amal Joseph, Arnav Sharma, Ravi Kiran Sarvadevabhatla. Venue: ICVGIP 2025. Award: Runner-up, Best Oral Paper Award. His role: First author. DOI: https://doi.org/10.1145/3774521.3774539. Summary: We size each training patch from the characters in the inscription image. An Attention U-Net trained with these patches binarizes badly worn stone inscriptions. The model generalizes zero-shot to scripts that are absent from training.
+
+## Current work
+- Efficient OCR with vision-language models (Under review · 2026). Vision-language models read the text in an image accurately but slowly. This work makes the reading fast. The title and the results stay private until the review ends.
+- Faster text generation for large language models (In preparation). This project makes text generation in large language models faster. It uses speculative decoding. It is not submitted yet.
+
+## Projects
+- [Cognita-Mini](https://pratyushkjena.github.io/projects/cognita-mini/). Independent project, 2026. Summary: Cognita-Mini is a 167M-parameter language model for English, Odia and Dogri. I trained it from scratch on 2.42B tokens with its own 32k tokenizer. The weights and an instruction-tuned LoRA adapter are public. Code: https://github.com/pratyushkjena/Cognita-Mini-SLM. Technical report: https://github.com/pratyushkjena/Cognita-Mini-SLM/blob/main/docs/REPORT.md.
+- [OWL-ViT with Registers](https://pratyushkjena.github.io/projects/owl-vit-registers/). Course project, Computer Vision, 2025, with Akshat Shah. Summary: We add register tokens to an open-vocabulary object detector. The code extends OWL-ViT and OWLv2 in Hugging Face Transformers. It includes an LVIS fine-tuning pipeline and attention-map tools. Code: https://github.com/pratyushkjena/Owl-Vits-with-Registers.
+- [DSO vs DM-VIO](https://pratyushkjena.github.io/projects/dso-vs-dmvio/). Course project, Mobile Robotics, 2024. Summary: I built both odometry systems from source. I wrote an evaluation toolkit and compared the systems on TUM monoVO, EuRoC and TUM-VI. Code: https://github.com/pratyushkjena/dso-vs-dmvio-benchmark.
+- [FinFuse](https://pratyushkjena.github.io/projects/finfuse/). Project, 2025. Summary: FinFuse tests if news text helps to predict the daily direction of a stock price. It compares stock-only models, text-only models and fused models. All 20 models stay close to chance. Code: https://github.com/pratyushkjena/FinFuse.
+- [Director’s Cut](https://pratyushkjena.github.io/projects/directors-cut/). Independent tool, 2026. Summary: Director’s Cut is a local studio for paper-explainer videos. A coding agent builds the video scene by scene. The author reviews each scene and edits the narration. Code: https://github.com/pratyushkjena/Directors-cut-claude.
+- [QT-Chat](https://pratyushkjena.github.io/projects/qt-chat/). Side project, Invite only. Summary: QT-Chat is a chat platform for technical research work. I built the complete stack, from model inference to the chat interface. It has 12 users at my university and is invite-only. Code: https://github.com/pratyushkjena/qwentucky-chat. qt-code releases: https://github.com/pratyushkjena/qwentucky-code-releases.
+
+## Recognition
+- Runner-up, Best Oral Paper Award, ICVGIP 2025.
+
+## Pages
+- [Pratyush Jena](https://pratyushkjena.github.io/)
+- [Research](https://pratyushkjena.github.io/research/)
+- [Projects](https://pratyushkjena.github.io/projects/)
+- [Writing](https://pratyushkjena.github.io/writing/)
+- [About](https://pratyushkjena.github.io/about/)

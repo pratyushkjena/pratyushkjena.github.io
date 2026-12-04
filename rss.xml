@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pratyush Jena · Writing</title>
+    <link>https://pratyushkjena.github.io/writing/</link>
+    <description>Writing by Pratyush Jena: essays, notes and reports. The first item is the Cognita-Mini technical report.</description>
+    <language>en</language>
+    <atom:link href="https://pratyushkjena.github.io/rss.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
