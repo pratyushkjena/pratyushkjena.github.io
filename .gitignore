@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env*
+*.log
+.DS_Store
+
+# Internal planning docs (content inventory, approval lists, source material).
+# This repo is public on GitHub, so these stay local-only. Versioned separately in planning/.git.
+planning/
