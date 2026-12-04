@@ -1,0 +1,22 @@
+---
+/** One page per public paper. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import EntryDetail from '../../components/detail/EntryDetail.astro';
+import { getPapers, paperUrl, type Paper } from '../../lib/content';
+import { articleJsonLd } from '../../lib/seo';
+
+export const getStaticPaths = (async () => {
+  const papers = await getPapers();
+  return papers.map((entry) => ({ params: { slug: entry.id }, props: { entry, list: papers } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: Paper;
+  list: Paper[];
+}
+const { entry, list } = Astro.props;
+---
+<BaseLayout title={entry.data.shortTitle} description={entry.data.tldr} path={paperUrl(entry)} type="article" jsonLd={articleJsonLd(entry)} current="research" currentIsPage={false}>
+  <EntryDetail entry={entry} list={list} />
+</BaseLayout>

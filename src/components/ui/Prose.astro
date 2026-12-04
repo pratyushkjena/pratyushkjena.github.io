@@ -1,0 +1,24 @@
+---
+/**
+ * Running text from the data files or the Markdown sections.
+ * Pass plain paragraphs (escaped and typeset here) or rendered HTML.
+ */
+import { keepNames, typeset } from '../../lib/typeset';
+
+interface Props {
+  /** Plain-text paragraphs; {{ }} and [[ ]] markers are honoured. */
+  paragraphs?: string[];
+  /** Rendered Markdown. */
+  html?: string;
+  size?: 'body' | 'prose';
+}
+const { paragraphs = [], html, size = 'prose' } = Astro.props;
+const out = html ? keepNames(html) : paragraphs.map((p) => `<p>${keepNames(typeset(p))}</p>`).join('');
+---
+<div class:list={['prose', `prose--${size}`]} set:html={out} />
+
+<style>
+  .prose :global(p) { max-width: var(--measure-prose); line-height: var(--lh-body); text-wrap: pretty; }
+  .prose--prose :global(p) { font-size: var(--fs-prose); }
+  .prose :global(p + p) { margin-top: 1em; }
+</style>

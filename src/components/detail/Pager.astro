@@ -1,0 +1,89 @@
+---
+/**
+ * Previous and next within a group, as two blocks with a label and the title,
+ * then the link to the whole list ("All research").
+ */
+import Arrow from '../ui/Arrow.astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+import { groups, labels, type GroupKey } from '../../config/site';
+
+interface Neighbour {
+  href: string;
+  /** Escaped HTML of the title. */
+  titleHtml: string;
+}
+interface Props {
+  group: GroupKey;
+  prev?: Neighbour | undefined;
+  next?: Neighbour | undefined;
+}
+const { group, prev, next } = Astro.props;
+const g = groups[group];
+---
+<nav class="pager" aria-label={g.more}>
+  {(prev || next) && (
+    <ul class="blocks">
+      {prev && (
+        <li class="prev">
+          <a class="block" href={prev.href} rel="prev">
+            <span class="dir"><Arrow direction="left" />{labels.previous} {g.item}</span>
+            <span class="t" set:html={prev.titleHtml} />
+          </a>
+        </li>
+      )}
+      {next && (
+        <li class="next">
+          <a class="block" href={next.href} rel="next">
+            <span class="dir">{labels.next} {g.item}<Arrow /></span>
+            <span class="t" set:html={next.titleHtml} />
+          </a>
+        </li>
+      )}
+    </ul>
+  )}
+  <p class="all"><ArrowLink href={g.href}>{g.all}</ArrowLink></p>
+</nav>
+
+<style>
+  .pager { margin-top: var(--s-9); padding-top: var(--s-5); border-top: var(--border-head); }
+  .blocks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4); }
+  .next { grid-column: 2; text-align: right; }
+  .block {
+    display: block;
+    height: 100%;
+    padding: var(--s-4) var(--s-5) 20px;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .block:hover, .block:focus-visible { color: var(--ink); border-color: var(--accent); }
+  .dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: var(--fs-label);
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .t {
+    display: block;
+    margin-top: var(--s-2);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-head);
+    font-weight: 700;
+    text-wrap: balance;
+    text-decoration: underline 1px var(--underline);
+    text-underline-offset: 4px;
+  }
+  .block:hover .t, .block:focus-visible .t { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .all { margin-top: var(--s-5); font-size: var(--fs-meta); }
+  @media (max-width: 640px) {
+    .blocks { grid-template-columns: minmax(0, 1fr); }
+    .next { grid-column: 1; text-align: left; }
+  }
+</style>

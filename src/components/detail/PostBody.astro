@@ -1,0 +1,80 @@
+---
+/**
+ * The reading layout of a post: the rendered Markdown at a measure of 34em at most,
+ * clear h2 and h3, code blocks with syntax highlighting in both themes, figures with
+ * captions, quotations and footnotes.
+ */
+---
+<div class="post-body"><slot /></div>
+
+<style>
+  .post-body { margin-top: var(--s-7); max-width: var(--measure); font-size: var(--fs-prose); line-height: var(--lh-body); }
+  .post-body :global(> * + *) { margin-top: 1em; }
+  .post-body :global(h2) {
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: var(--border-thin);
+    font-size: var(--fs-h2-detail);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.01em;
+  }
+  .post-body :global(h3) { margin-top: var(--s-6); font-size: var(--fs-h3); line-height: var(--lh-head); }
+  .post-body :global(h2 + *), .post-body :global(h3 + *) { margin-top: var(--s-3); }
+  .post-body :global(p), .post-body :global(li) { text-wrap: pretty; }
+  .post-body :global(ul) { list-style: disc; padding-left: 1.2em; }
+  .post-body :global(ol) { list-style: decimal; padding-left: 1.4em; }
+  .post-body :global(li + li) { margin-top: var(--s-1); }
+  .post-body :global(strong) { font-weight: 700; }
+  .post-body :global(blockquote) { margin: 0; padding-left: var(--s-4); border-left: 2px solid var(--rule-strong); color: var(--ink-2); }
+  .post-body :global(hr) { border: 0; border-top: var(--border-thin); }
+
+  /* Code: inline and in blocks. Shiki writes both themes as variables; pick one here. */
+  .post-body :global(code) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
+  .post-body :global(:not(pre) > code) { padding: 1px 5px; background: var(--raised); border-radius: var(--radius); }
+  .post-body :global(pre) {
+    margin-top: 1.2em;
+    padding: var(--s-4) var(--s-5);
+    overflow-x: auto;
+    background: var(--raised) !important;
+    border: var(--border-thin);
+    border-radius: var(--radius);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .post-body :global(pre code) { font-size: inherit; }
+  .post-body :global(.astro-code span) { color: var(--shiki-light); }
+  :global([data-theme="dark"]) .post-body :global(.astro-code span) { color: var(--shiki-dark); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .post-body :global(.astro-code span) { color: var(--shiki-dark); }
+  }
+
+  /* Figures: the image on the raised mat, the caption below. */
+  .post-body :global(figure) { margin-top: var(--s-6); margin-bottom: var(--s-6); }
+  .post-body :global(figure img) {
+    width: 100%;
+    padding: var(--mat);
+    background: var(--raised);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    filter: var(--figure-filter);
+  }
+  .post-body :global(figcaption) {
+    margin-top: var(--s-3);
+    font-size: var(--fs-small);
+    line-height: var(--lh-meta);
+    color: var(--ink-2);
+  }
+
+  /* Footnotes. */
+  .post-body :global(sup a) { text-decoration: none; font-weight: 700; padding-inline: 1px; }
+  .post-body :global(.footnotes) {
+    margin-top: var(--s-8);
+    padding-top: var(--s-4);
+    border-top: var(--border-thin);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    color: var(--ink-2);
+  }
+  .post-body :global(.footnotes ol) { padding-left: 1.4em; }
+  .post-body :global(.data-footnote-backref) { margin-left: 0.3em; }
+</style>

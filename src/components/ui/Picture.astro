@@ -1,0 +1,146 @@
+---
+/**
+ * A responsive <picture>: AVIF and WebP with a JPEG or PNG fallback, explicit dimensions,
+ * an optional dark-theme variant (swapped by the theme script) and an optional
+ * narrow-screen variant. Widths never exceed the source width. Metadata is not copied.
+ */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  srcDark?: ImageMetadata | undefined;
+  srcNarrow?: ImageMetadata | undefined;
+  narrowMedia?: string;
+  alt: string;
+  widths: number[];
+  narrowWidths?: number[];
+  sizes: string;
+  narrowSizes?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto';
+  photo?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  srcDark,
+  srcNarrow,
+  narrowMedia = '(max-width: 600px)',
+  alt,
+  widths,
+  narrowWidths = widths,
+  sizes,
+  narrowSizes = sizes,
+  loading = 'lazy',
+  fetchpriority,
+  photo = false,
+  class: className,
+} = Astro.props;
+
+if (srcDark && srcNarrow) throw new Error('A picture can have a dark variant or a narrow variant, not both.');
+
+type Format = 'avif' | 'webp' | 'jpg' | 'png';
+const QUALITY: Record<Format, number | undefined> = photo
+  ? { avif: 55, webp: 76, jpg: 80, png: undefined }
+  : { avif: 64, webp: 82, jpg: 84, png: undefined };
+
+function fallback(m: ImageMetadata): Format {
+  return m.format === 'jpg' || m.format === 'jpeg' ? 'jpg' : 'png';
+}
+
+/** The requested widths that fit the source; the source width itself if a request is larger. */
+function fitWidths(m: ImageMetadata, ws: number[]): number[] {
+  const out = ws.filter((w) => w < m.width);
+  if (ws.some((w) => w >= m.width)) out.push(m.width);
+  return [...new Set(out)].sort((a, b) => a - b);
+}
+
+async function srcset(m: ImageMetadata, ws: number[], format: Format): Promise<{ srcset: string; src: string }> {
+  const fitted = fitWidths(m, ws);
+  const images = await Promise.all(
+    fitted.map((w) => getImage({ src: m, width: w, format, quality: QUALITY[format] })),
+  );
+  const middle = images[Math.min(1, images.length - 1)];
+  return {
+    srcset: images.map((img, i) => `${img.src} ${fitted[i]}w`).join(', '),
+    src: middle?.src ?? '',
+  };
+}
+
+const isSvg = src.format === 'svg';
+const themed = Boolean(srcDark);
+
+interface SourceSpec {
+  media?: string | undefined;
+  scheme?: 'dark' | undefined;
+  type?: string | undefined;
+  srcset: string;
+  sizes?: string | undefined;
+  width: number;
+  height: number;
+}
+
+const sources: SourceSpec[] = [];
+let imgSrc = '';
+let imgSrcset: string | undefined;
+
+if (isSvg) {
+  // Vector figures pass through unchanged (sanitised at import).
+  const light = await getImage({ src });
+  imgSrc = light.src;
+  if (srcDark) {
+    const dark = await getImage({ src: srcDark });
+    sources.push({ media: '(prefers-color-scheme: dark)', scheme: 'dark', srcset: dark.src, width: srcDark.width, height: srcDark.height });
+  }
+} else {
+  const formats: Format[] = ['avif', 'webp'];
+  if (srcNarrow) {
+    for (const f of [...formats, fallback(srcNarrow)]) {
+      const s = await srcset(srcNarrow, narrowWidths, f);
+      sources.push({ media: narrowMedia, type: f === 'avif' || f === 'webp' ? `image/${f}` : undefined, srcset: s.srcset, sizes: narrowSizes, width: srcNarrow.width, height: srcNarrow.height });
+    }
+  }
+  if (srcDark) {
+    for (const f of [...formats, fallback(srcDark)]) {
+      const s = await srcset(srcDark, widths, f);
+      sources.push({ media: '(prefers-color-scheme: dark)', scheme: 'dark', type: f === 'avif' || f === 'webp' ? `image/${f}` : undefined, srcset: s.srcset, sizes, width: srcDark.width, height: srcDark.height });
+    }
+  }
+  for (const f of formats) {
+    const s = await srcset(src, widths, f);
+    sources.push({ type: `image/${f}`, srcset: s.srcset, sizes, width: src.width, height: src.height });
+  }
+  const fb = await srcset(src, widths, fallback(src));
+  imgSrc = fb.src;
+  imgSrcset = fb.srcset;
+}
+---
+<picture data-themed={themed ? '' : undefined}>
+  {sources.map((s) => (
+    <source media={s.media} data-scheme={s.scheme} type={s.type} srcset={s.srcset} sizes={s.sizes} width={s.width} height={s.height} />
+  ))}
+  <img
+    src={imgSrc}
+    srcset={imgSrcset}
+    sizes={imgSrcset ? sizes : undefined}
+    width={src.width}
+    height={src.height}
+    loading={loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+    alt={alt}
+    class={className}
+  />
+</picture>
+{themed && (
+  <script is:inline>
+    /* Point the dark sources at the theme attribute before the lazy image is fetched. */
+    (function (p) {
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      var s = p.querySelectorAll('source[data-scheme="dark"]');
+      for (var i = 0; i < s.length; i++) s[i].media = dark ? 'all' : 'not all';
+    })(document.currentScript.previousElementSibling);
+  </script>
+)}

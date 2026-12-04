@@ -1,0 +1,19 @@
+---
+/** /writing/: posts and reports, with the RSS feed. */
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Band from '../../components/layout/Band.astro';
+import Section from '../../components/layout/Section.astro';
+import WritingList from '../../components/lists/WritingList.astro';
+import { groups, files, labels } from '../../config/site';
+import { getWriting } from '../../lib/content';
+
+const g = groups.writing;
+const writing = await getWriting();
+---
+<BaseLayout title={g.title} description={g.description} path={g.href} current="writing">
+  <Band tight="top">
+    <Section title={g.title} id="writing" level={1} link={{ label: labels.rss, href: files.rss }}>
+      <WritingList items={writing.items} empty={writing.empty} headingLevel={2} />
+    </Section>
+  </Band>
+</BaseLayout>

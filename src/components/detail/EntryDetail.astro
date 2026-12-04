@@ -1,0 +1,84 @@
+---
+/**
+ * The detail page of one paper or project: breadcrumb, header block, "On this page",
+ * the Summary section (TL;DR and lead figures), the Markdown sections with their
+ * figures and numbers, and previous/next within the group.
+ * To add a section to a page, add a "## Heading" to the entry's Markdown file:
+ * it appears here and in "On this page". Figures and charts join it with `after: Heading`.
+ */
+import DetailLayout from './DetailLayout.astro';
+import DetailHeader from './DetailHeader.astro';
+import DetailSection from './DetailSection.astro';
+import Numbers from './Numbers.astro';
+import Pager from './Pager.astro';
+import Breadcrumb from '../ui/Breadcrumb.astro';
+import Plate from '../ui/Plate.astro';
+import Prose from '../ui/Prose.astro';
+import ChartFigure from '../charts/ChartFigure.astro';
+import { groups, labels } from '../../config/site';
+import {
+  chartsAfter, entryUrl, figuresAfter, groupOf, hasEqualContribution, neighboursOf, projectMeta, sectionId, sections, venueLine,
+  type Entry, type Figure,
+} from '../../lib/content';
+import { keepTogether, metaList, noBreak, prose } from '../../lib/typeset';
+
+interface Props {
+  entry: Entry;
+  /** The group's entries in page order, for previous and next. */
+  list: Entry[];
+}
+const { entry, list } = Astro.props;
+const d = entry.data;
+const group = groups[groupOf(entry)];
+const { prev, next } = neighboursOf(list, entry);
+const secs = sections(entry);
+const summaryId = sectionId(labels.summary);
+const toc = [{ id: summaryId, name: labels.summary }, ...secs.map((s) => ({ id: s.id, name: s.name }))];
+const layoutFor = (f: Figure) => (f.narrow ? 'narrow' : 'detail');
+const award = entry.collection === 'research' && entry.data.award ? `<span class="award">${keepTogether(entry.data.award, d.nowrap)}</span>` : '';
+const metaHtml =
+  entry.collection === 'research'
+    ? metaList([...venueLine(entry).map(noBreak), ...entry.data.role.map(noBreak), award])
+    : metaList(projectMeta(entry).map(noBreak));
+const neighbour = (e: Entry | undefined) => (e ? { href: entryUrl(e), titleHtml: keepTogether(e.data.title, e.data.nowrap) } : undefined);
+---
+<DetailLayout toc={toc}>
+  <Breadcrumb slot="top" parent={{ label: group.title, href: group.href }} current={d.shortTitle} />
+  <DetailHeader
+    slot="header"
+    titleHtml={keepTogether(d.title, d.nowrap)}
+    authors={entry.collection === 'research' ? entry.data.authors : undefined}
+    metaHtml={metaHtml}
+    note={entry.collection === 'projects' ? entry.data.note : undefined}
+    links={d.links}
+    linksLabel={labels.linksFor(d.shortTitle)}
+    figuresNote={entry.collection === 'research' ? entry.data.figuresNote : undefined}
+    footnote={entry.collection === 'research' && hasEqualContribution(entry) ? labels.equalContribution : undefined}
+  />
+
+  <DetailSection id={summaryId} title={labels.summary}>
+    <p class="lead" set:html={prose(d.tldr)} />
+    {figuresAfter(entry, 'tldr').map((f, i) => <Plate figure={f} layout={layoutFor(f)} loading={i === 0 ? 'eager' : 'lazy'} />)}
+    {chartsAfter(entry, 'tldr').map((c) => <ChartFigure chart={c} />)}
+  </DetailSection>
+
+  {secs.map((s) => (
+    <DetailSection id={s.id} title={s.name}>
+      <Prose html={s.html} />
+      {d.numbersAfter === s.name && <Numbers numbers={d.numbers} name={d.shortTitle} nowrap={d.nowrap} />}
+      {figuresAfter(entry, s.name).map((f) => <Plate figure={f} layout={layoutFor(f)} />)}
+      {chartsAfter(entry, s.name).map((c) => <ChartFigure chart={c} />)}
+    </DetailSection>
+  ))}
+
+  <Pager group={groupOf(entry)} prev={neighbour(prev)} next={neighbour(next)} />
+</DetailLayout>
+
+<style>
+  .lead {
+    max-width: 30em;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+</style>

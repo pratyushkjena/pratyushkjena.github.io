@@ -1,0 +1,41 @@
+---
+/** Short facts beside the hero: label, then one or more lines each. */
+import { labels } from '../../config/site';
+import type { GlanceItem } from '../../data/home';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  items: GlanceItem[];
+}
+const { items } = Astro.props;
+---
+<div class="glance">
+  <h2 class="vh">{labels.atAGlance}</h2>
+  <dl>
+    {items.map((item) => (
+      <div class="item">
+        <dt class="label">{item.label}</dt>
+        <dd>
+          {item.inline ? (
+            <Fragment set:html={item.lines.map(typeset).join(' ')} />
+          ) : (
+            item.lines.map((line) => <span class="line" set:html={typeset(line)} />)
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  dl { border-top: var(--border-thin); }
+  .item { padding-block: 11px 12px; }
+  .item + .item { border-top: var(--border-thin); }
+  dt { margin-bottom: var(--s-1); }
+  dd { font-size: var(--fs-ui); line-height: 1.55; text-wrap: pretty; }
+  .line { display: block; }
+  @media (min-width: 481px) and (max-width: 860px) {
+    .item { display: grid; grid-template-columns: 128px minmax(0, 1fr); column-gap: var(--s-5); align-items: baseline; }
+    dt { margin-bottom: 0; }
+  }
+</style>

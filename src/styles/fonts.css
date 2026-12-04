@@ -1,0 +1,9 @@
+/* Nunito (SIL Open Font License 1.1, see /fonts/Nunito-OFL.txt).
+   One upright variable file, weights 400 to 700, subset to the characters the site uses. */
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/nunito-latin-wght400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

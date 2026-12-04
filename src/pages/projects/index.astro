@@ -1,0 +1,24 @@
+---
+/** /projects/: every project, in its group (Research engineering, Side projects). */
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Band from '../../components/layout/Band.astro';
+import Section from '../../components/layout/Section.astro';
+import ProjectList from '../../components/lists/ProjectList.astro';
+import { groups } from '../../config/site';
+import { countLine, getProjectGroups, getProjects } from '../../lib/content';
+
+const g = groups.projects;
+const projects = await getProjects();
+const projectGroups = await getProjectGroups();
+---
+<BaseLayout title={g.title} description={g.description} path={g.href} current="projects">
+  <Band tight="top">
+    <Section title={g.title} id="projects" level={1} rule={false} note={countLine('projects', projects)}>
+      {projectGroups.map((pg) => (
+        <Section title={pg.title} id={pg.key}>
+          <ProjectList projects={pg.projects} />
+        </Section>
+      ))}
+    </Section>
+  </Band>
+</BaseLayout>

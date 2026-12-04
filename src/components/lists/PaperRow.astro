@@ -1,0 +1,43 @@
+---
+/** One paper: venue (and "Poster") on the left; title, authors, role, summary and links on the right. */
+import ListRow from './ListRow.astro';
+import RowTitle from './RowTitle.astro';
+import Authors from '../detail/Authors.astro';
+import LinkRow from '../ui/LinkRow.astro';
+import { labels } from '../../config/site';
+import { hasEqualContribution, paperUrl, venueLine, type Paper } from '../../lib/content';
+import { keepTogether, metaList, noBreak, prose } from '../../lib/typeset';
+
+interface Props {
+  paper: Paper;
+  headingLevel: 2 | 3;
+}
+const { paper, headingLevel } = Astro.props;
+const d = paper.data;
+const id = `${paper.id}-title`;
+const venueHtml = metaList(venueLine(paper).map(noBreak));
+const roleHtml = metaList([
+  ...d.role.map(noBreak),
+  d.award ? `<span class="award">${keepTogether(d.award, d.nowrap)}</span>` : '',
+]);
+---
+<ListRow aside="label" labelledby={id}>
+  <p slot="aside" class="venue" set:html={venueHtml} />
+  <RowTitle id={id} level={headingLevel} href={paperUrl(paper)} html={keepTogether(d.title, d.nowrap)} />
+  <Authors authors={d.authors} />
+  <p class="label" set:html={roleHtml} />
+  <p class="summary" set:html={prose(d.tldr)} />
+  <LinkRow links={d.links} label={labels.linksFor(d.shortTitle)} readMore={{ href: paperUrl(paper), context: labels.readMoreAbout(d.shortTitle) }} />
+  {hasEqualContribution(paper) && <p class="footnote"><sup>*</sup> {labels.equalContribution}</p>}
+</ListRow>
+
+<style>
+  .venue {
+    font-size: var(--fs-small);
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+</style>

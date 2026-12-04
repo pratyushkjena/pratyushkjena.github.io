@@ -1,0 +1,27 @@
+---
+/** The typographic number block, for example "52,607 documents · 23 languages". */
+import { labels } from '../../config/site';
+import { keepTogether } from '../../lib/typeset';
+
+interface Props {
+  numbers: { value: string; label: string }[];
+  name: string;
+  nowrap?: readonly string[];
+}
+const { numbers, name, nowrap = [] } = Astro.props;
+---
+{numbers.length > 0 && (
+  <ul class="numbers" aria-label={labels.inNumbers(name)}>
+    {numbers.map((n) => <li><span class="n">{n.value}</span>{' '}<Fragment set:html={keepTogether(n.label, nowrap)} /></li>)}
+  </ul>
+)}
+
+<style>
+  .numbers {
+    display: flex; flex-wrap: wrap;
+    gap: 2px 20px;
+    font-size: var(--fs-meta); line-height: var(--lh-meta);
+    color: var(--ink-2);
+  }
+  .n { color: var(--ink); font-weight: 700; }
+</style>

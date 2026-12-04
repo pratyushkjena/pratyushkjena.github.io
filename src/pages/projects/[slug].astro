@@ -1,0 +1,21 @@
+---
+/** One page per public project. Previous and next follow the order of the projects page. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import EntryDetail from '../../components/detail/EntryDetail.astro';
+import { getProjectGroups, projectUrl, type Project } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = (await getProjectGroups()).flatMap((g) => g.projects);
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry, list: projects } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: Project;
+  list: Project[];
+}
+const { entry, list } = Astro.props;
+---
+<BaseLayout title={entry.data.shortTitle} description={entry.data.tldr} path={projectUrl(entry)} type="article" current="projects" currentIsPage={false}>
+  <EntryDetail entry={entry} list={list} />
+</BaseLayout>

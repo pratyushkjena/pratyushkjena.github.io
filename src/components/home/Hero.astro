@@ -1,0 +1,103 @@
+---
+/**
+ * The top of the homepage: name, role, statement, introduction, availability,
+ * a link to About and the profile links; the portrait and the short facts on the right.
+ * From 861px up the portrait's top lines up with the name. Below that the order is
+ * name, role, portrait, statement, text, links, facts.
+ */
+import type { ImageMetadata } from 'astro';
+import ArrowLink from '../ui/ArrowLink.astro';
+import Picture from '../ui/Picture.astro';
+import GlanceList from './GlanceList.astro';
+import ProfileLinks from '../ui/ProfileLinks.astro';
+import type { GlanceItem } from '../../data/home';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  name: string;
+  roleLine: string;
+  statement: readonly string[];
+  intro: string;
+  availability: string;
+  about: { label: string; href: string };
+  portrait: ImageMetadata;
+  portraitAlt: string;
+  glance: GlanceItem[];
+}
+const { name, roleLine, statement, intro, availability, about, portrait, portraitAlt, glance } = Astro.props;
+---
+<section class="hero wrap" aria-labelledby="name">
+  <h1 id="name" class="name">{name}</h1>
+  <p class="role" set:html={typeset(roleLine)} />
+  <p class="statement">{statement.map((line, i) => (<>{i > 0 && ' '}<span class="line">{line}</span></>))}</p>
+  <p class="intro" set:html={typeset(intro)} />
+  <p class="availability">{availability}</p>
+  <p class="about"><ArrowLink href={about.href}>{about.label}</ArrowLink></p>
+  <div class="links"><ProfileLinks variant="hero" /></div>
+  <div class="aside">
+    <figure class="portrait">
+      <Picture
+        src={portrait}
+        alt={portraitAlt}
+        widths={[420, 640, 840, 1200]}
+        sizes="(min-width: 1120px) 417px, (min-width: 861px) calc((100vw - 64px - 440px) * 5 / 12 + 160px), (min-width: 481px) calc(100vw - 64px), calc(100vw - 40px)"
+        loading="eager"
+        fetchpriority="high"
+        photo
+      />
+    </figure>
+    <div class="facts"><GlanceList items={glance} /></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(7, auto) 1fr;
+    column-gap: var(--gap);
+    padding-top: var(--s-6);
+    padding-bottom: var(--s-7);
+  }
+  .hero > * { grid-column: 1 / span 7; }
+  .hero > .aside { grid-column: 8 / span 5; grid-row: 1 / -1; align-self: start; }
+
+  .name {
+    font-size: var(--fs-name);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .role { margin-top: var(--s-3); font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); }
+  /* One sentence per line from 1000px up; a sentence that must wrap is balanced. */
+  .statement {
+    margin-top: var(--s-5);
+    font-size: var(--fs-statement);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.005em;
+  }
+  .line { display: block; text-wrap: balance; }
+  .intro { margin-top: 20px; max-width: var(--measure); text-wrap: pretty; }
+  .availability { margin-top: var(--s-3); max-width: var(--measure); text-wrap: pretty; }
+  .about { margin-top: var(--s-3); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+  .links { margin-top: 20px; }
+  .portrait { margin: 0; }
+  .portrait :global(img) { width: 100%; border-radius: var(--radius); outline: 1px solid var(--edge); outline-offset: -1px; }
+  .facts { margin-top: var(--s-5); }
+
+  /* Order: name, role, portrait, statement, text, links, facts. */
+  @media (max-width: 860px) {
+    .hero { display: flex; flex-direction: column; }
+    .aside { display: contents; }
+    .name, .role { order: 1; }
+    .portrait { order: 2; margin-top: var(--s-5); }
+    .statement, .intro, .availability, .about, .links { order: 3; }
+    .facts { order: 4; margin-top: var(--s-7); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: var(--s-5); }
+    .role { margin-top: 10px; }
+    .portrait { margin-top: 20px; }
+    .statement { margin-top: 22px; line-height: 1.45; }
+  }
+</style>

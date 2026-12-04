@@ -1,0 +1,40 @@
+---
+/** One page per published post (in `npm run dev`, drafts too). */
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import DetailLayout from '../../components/detail/DetailLayout.astro';
+import DetailHeader from '../../components/detail/DetailHeader.astro';
+import PostBody from '../../components/detail/PostBody.astro';
+import Pager from '../../components/detail/Pager.astro';
+import Breadcrumb from '../../components/ui/Breadcrumb.astro';
+import { groups, labels } from '../../config/site';
+import { formatDate, getPosts, neighboursOf, postUrl, type Post } from '../../lib/content';
+import { escapeHtml, metaList, noBreak } from '../../lib/typeset';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, list: posts } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  list: Post[];
+}
+const { post, list } = Astro.props;
+const d = post.data;
+const { Content, headings } = await render(post);
+// The footnotes heading is for screen readers only, so it is not listed.
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label').map((h) => ({ id: h.slug, name: h.text }));
+const meta = metaList([noBreak(formatDate(d.date)), ...d.tags.map(noBreak), ...(d.draft || !d.publicApproved ? [noBreak(labels.draft)] : [])]);
+const { prev, next } = neighboursOf(list, post);
+const link = (p: Post | undefined) => (p ? { href: postUrl(p), titleHtml: escapeHtml(p.data.title) } : undefined);
+---
+<BaseLayout title={d.title} description={d.summary} path={postUrl(post)} type="article" current="writing" currentIsPage={false}>
+  <DetailLayout toc={toc}>
+    <Breadcrumb slot="top" parent={{ label: groups.writing.title, href: groups.writing.href }} current={d.title} />
+    <DetailHeader slot="header" titleHtml={escapeHtml(d.title)} metaHtml={meta} note={d.summary} />
+    <PostBody><Content /></PostBody>
+    <Pager group="writing" prev={link(prev)} next={link(next)} />
+  </DetailLayout>
+</BaseLayout>

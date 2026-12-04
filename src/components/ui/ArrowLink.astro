@@ -1,0 +1,43 @@
+---
+/**
+ * A link that leads somewhere further: the text, then an arrow drawn as inline SVG
+ * (the font has no arrow glyph). Optional hidden text names the target for screen readers.
+ */
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+  /** Extra words read by screen readers after the visible text, for example the paper name. */
+  context?: string | undefined;
+  direction?: 'right' | 'left';
+  rel?: string | undefined;
+  class?: string | undefined;
+}
+const { href, context, direction = 'right', rel, class: className } = Astro.props;
+---
+<a href={href} rel={rel} class:list={['arrow-link', className, { left: direction === 'left' }]}>
+  {direction === 'left' && <Arrow direction="left" />}
+  <span class="text"><slot />{context && <span class="vh"> {context}</span>}</span>
+  {direction === 'right' && <Arrow />}
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* The underline sits on the words only, not under the arrow. */
+  .text {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--underline);
+    text-underline-offset: 3px;
+  }
+  .arrow-link:hover .text, .arrow-link:focus-visible .text { text-decoration-color: currentColor; }
+  .arrow-link:hover :global(.arrow) { transform: translateX(2px); }
+  .arrow-link.left:hover :global(.arrow) { transform: translateX(-2px); }
+</style>

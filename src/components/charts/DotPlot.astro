@@ -1,0 +1,115 @@
+---
+/**
+ * A dot plot drawn as inline SVG in the site colours: one row per item, rows in groups,
+ * a value axis with gridlines, an optional reference line, and the highest value marked
+ * in the accent colour with its value written beside it.
+ * Two SVGs share one row grid: the names on the left, the plot on the right. The plot uses
+ * percentages across, so the text keeps its size at every width.
+ * Each dot carries its name and value as a tooltip; ChartTable gives every value as text.
+ */
+import { formatValue, highest, position, type DotPlotData } from '../../lib/charts';
+
+interface Props {
+  data: DotPlotData;
+  /** The accessible name of the chart. */
+  label: string;
+}
+const { data, label } = Astro.props;
+
+const TOP = 28; // band for the reference label
+const HEAD = 30; // group name row
+const ROW = 24;
+const GAP = 10; // between groups
+const best = highest(data);
+
+let y = TOP;
+const blocks = data.groups.map((g, gi) => {
+  if (gi > 0) y += GAP;
+  const head = y + 20;
+  y += HEAD;
+  const top = y;
+  const rows = g.rows.map((r) => {
+    const cy = y + ROW / 2;
+    y += ROW;
+    return { ...r, cy, x: position(data, r.value), best: r.value === best };
+  });
+  return { name: g.name, head, top, bottom: y, rows };
+});
+const plotBottom = y + 6;
+const height = plotBottom + 46;
+const ref = data.reference ? position(data, data.reference.value) : undefined;
+---
+<div class="dotplot" role="img" aria-label={label}>
+  <svg class="names" height={height} aria-hidden="true">
+    {blocks.map((b) => (
+      <>
+        <text class="group" x="0" y={b.head}>{b.name}</text>
+        {b.rows.map((r) => <text class:list={['name', { best: r.best }]} x="100%" dx="-12" y={r.cy + 4.5}>{r.name}</text>)}
+      </>
+    ))}
+  </svg>
+  <svg class="plot" height={height} aria-hidden="true">
+    {blocks.map((b) => (
+      <g>
+        {data.ticks.map((t) => <line class="grid" x1={`${position(data, t)}%`} x2={`${position(data, t)}%`} y1={b.top} y2={b.bottom} />)}
+        {ref !== undefined && <line class="ref" x1={`${ref}%`} x2={`${ref}%`} y1={b.top - 4} y2={b.bottom + 4} />}
+      </g>
+    ))}
+    {ref !== undefined && data.reference && <text class="ref-label" x={`${ref}%`} y={TOP - 8}>{data.reference.label}</text>}
+    {blocks.map((b) =>
+      b.rows.map((r) => (
+        <g class="point">
+          <title>{`${b.name}, ${r.name}: ${formatValue(data, r.value)}`}</title>
+          <circle class="hit" cx={`${r.x}%`} cy={r.cy} r="12" />
+          <circle class:list={['dot', { best: r.best }]} cx={`${r.x}%`} cy={r.cy} r={r.best ? 6.5 : 5} />
+          {r.best && <text class="value" x={`${r.x}%`} dx="-13" y={r.cy + 4.5}>{formatValue(data, r.value)}</text>}
+        </g>
+      )),
+    )}
+    <line class="axis" x1="0" x2="100%" y1={plotBottom} y2={plotBottom} />
+    {data.ticks.map((t, i) => <text class:list={['tick', { alternate: i % 2 === 1 }]} x={`${position(data, t)}%`} y={plotBottom + 18}>{t.toFixed(2)}</text>)}
+    <text class="measure" x="50%" y={plotBottom + 40}>{data.measure}</text>
+  </svg>
+</div>
+
+<style>
+  .dotplot {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    padding-right: 16px; /* room for the last tick label */
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  svg { display: block; width: 100%; overflow: visible; }
+  text { fill: var(--ink-2); }
+  .group { fill: var(--ink); font-weight: 700; font-size: 13px; }
+  .name { text-anchor: end; }
+  .name.best { fill: var(--ink); font-weight: 700; }
+  .grid { stroke: var(--rule); stroke-width: 1; }
+  .axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .ref { stroke: var(--ink-3); stroke-width: 1.5; }
+  .ref-label, .tick, .measure { text-anchor: middle; font-size: 12.5px; }
+  .ref-label { fill: var(--ink-2); font-weight: 700; }
+  .measure { fill: var(--ink-2); }
+  .hit { fill: transparent; }
+  /* A ring in the background colour keeps a dot clear of the lines behind it. */
+  .dot { fill: var(--ink-2); stroke: var(--chart-bg, var(--raised)); stroke-width: 2; }
+  .dot.best { fill: var(--accent); }
+  .point:hover .dot { stroke: var(--ink); }
+  .value {
+    text-anchor: end;
+    fill: var(--ink);
+    font-weight: 700;
+    font-size: 13px;
+    paint-order: stroke;
+    stroke: var(--chart-bg, var(--raised));
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 480px) {
+    .dotplot { grid-template-columns: 8.75rem minmax(0, 1fr); font-size: 13px; padding-right: 12px; }
+    .ref-label, .tick, .measure { font-size: 11.5px; }
+    /* Every second tick label only: the gridlines stay, the labels would touch. */
+    .tick.alternate { display: none; }
+  }
+</style>

@@ -1,0 +1,78 @@
+---
+/**
+ * The page shell: head metadata, the sticky header, <main> and the footer.
+ * Every page uses it; it has no styles of its own beyond the global ones.
+ */
+import '../../styles/global.css';
+import { site, labels, groups, files, pageTitle, type NavKey } from '../../config/site';
+import { ogImage } from '../../lib/og';
+import SiteHeader from './SiteHeader.astro';
+import SiteFooter from './SiteFooter.astro';
+
+interface Props {
+  /** Page name for the title; leave it out on the homepage. */
+  title?: string | undefined;
+  description: string;
+  /** Site path of this page, with a trailing slash. */
+  path: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | undefined;
+  noindex?: boolean;
+  /** The nav item for this page or the group it belongs to. */
+  current?: NavKey | undefined;
+  /** True on the group's own index page (aria-current="page"); false inside the group. */
+  currentIsPage?: boolean;
+}
+
+const { title, description, path, type = 'website', jsonLd, noindex = false, current, currentIsPage = true } = Astro.props;
+const fullTitle = pageTitle(title);
+const canonical = new URL(path, site.url).href;
+const og = await ogImage();
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content={type}>
+<meta property="og:url" content={canonical}>
+<meta property="og:site_name" content={site.name}>
+<meta property="og:image" content={og.url}>
+<meta property="og:image:width" content={String(og.width)}>
+<meta property="og:image:height" content={String(og.height)}>
+<meta property="og:image:alt" content={site.portraitAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title={`${site.name} · ${groups.writing.title}`} href={files.rss}>
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/fonts/nunito-latin-wght400-700.woff2" as="font" type="font/woff2" crossorigin>
+<script is:inline>
+  /* Set the theme before first paint: stored choice, else the system preference. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body>
+<a class="skip-link" href="#main">{labels.skip}</a>
+<SiteHeader current={current} currentIsPage={currentIsPage} />
+<main id="main" tabindex="-1">
+<slot />
+</main>
+<SiteFooter />
+<script>
+  import '../../scripts/theme';
+</script>
+</body>
+</html>

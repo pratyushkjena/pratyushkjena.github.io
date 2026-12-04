@@ -1,0 +1,18 @@
+---
+/** A chart on a detail page: the plot on a mat with its caption, then its values as a table. */
+import Plate from '../ui/Plate.astro';
+import DotPlot from './DotPlot.astro';
+import ChartTable from './ChartTable.astro';
+import type { Chart } from '../../lib/content';
+
+interface Props {
+  chart: Chart;
+}
+const { chart } = Astro.props;
+---
+<div class="chart">
+  <Plate layout="detail" caption={chart.caption}>
+    <DotPlot data={chart.data} label={chart.alt} />
+  </Plate>
+  <ChartTable data={chart.data} />
+</div>

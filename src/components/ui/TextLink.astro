@@ -1,0 +1,11 @@
+---
+/** A plain text link: underlined at rest, accent colour on hover, outline on focus (base styles). */
+interface Props {
+  href: string;
+  rel?: string | undefined;
+  class?: string | undefined;
+  current?: 'page' | undefined;
+}
+const { href, rel, class: className, current } = Astro.props;
+---
+<a href={href} rel={rel} class={className} aria-current={current}><slot /></a>

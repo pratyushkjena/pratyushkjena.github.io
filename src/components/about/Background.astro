@@ -1,0 +1,38 @@
+---
+/** About, Background: the text and the portrait beside it (above it on narrow screens). */
+import type { ImageMetadata } from 'astro';
+import Picture from '../ui/Picture.astro';
+import Prose from '../ui/Prose.astro';
+
+interface Props {
+  text: string;
+  portrait: ImageMetadata;
+  portraitAlt: string;
+}
+const { text, portrait, portraitAlt } = Astro.props;
+---
+<div class="bg">
+  <div class="inner">
+    <Prose paragraphs={[text]} />
+    <figure class="portrait">
+      <Picture
+        src={portrait}
+        alt={portraitAlt}
+        widths={[320, 480, 640, 960]}
+        sizes="(min-width: 764px) 300px, (min-width: 481px) min(480px, calc(100vw - 64px)), calc(100vw - 40px)"
+        photo
+      />
+    </figure>
+  </div>
+</div>
+
+<style>
+  .bg { container-type: inline-size; }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .portrait { max-width: 480px; grid-row: 1; }
+  .portrait :global(img) { width: 100%; border-radius: var(--radius); outline: 1px solid var(--edge); outline-offset: -1px; }
+  @container (min-width: 700px) {
+    .inner { grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--gap); align-items: start; }
+    .portrait { grid-column: 2; grid-row: 1; }
+  }
+</style>

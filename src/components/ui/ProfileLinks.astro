@@ -1,0 +1,27 @@
+---
+/**
+ * The profile and contact links, from profileLinks() in src/config/site.ts.
+ * On phones four links break two and two, never three and one; five break three and two.
+ */
+import { labels, profileLinks } from '../../config/site';
+
+interface Props {
+  /** `hero`: semibold, one row from 481px; `footer`: regular, smaller. */
+  variant: 'hero' | 'footer';
+}
+const { variant } = Astro.props;
+const links = profileLinks();
+---
+<ul class:list={['profile-links', variant]} aria-label={labels.profiles} data-count={links.length}>
+  {links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+</ul>
+
+<style>
+  .profile-links { display: flex; flex-wrap: wrap; line-height: var(--lh-meta); }
+  .hero { gap: 6px 28px; font-size: var(--fs-meta); font-weight: 600; }
+  .footer { gap: var(--s-1) 22px; font-size: 14px; }
+  @media (max-width: 480px) {
+    .profile-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px var(--s-5); }
+    .profile-links[data-count="5"] { grid-template-columns: repeat(3, max-content); gap: 6px 20px; }
+  }
+</style>

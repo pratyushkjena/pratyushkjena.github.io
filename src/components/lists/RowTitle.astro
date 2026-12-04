@@ -1,0 +1,28 @@
+---
+/**
+ * The title of a list row. A linked title is the whole target; it is underlined at rest and
+ * the underline turns accent on hover and focus. A plain title (work in progress) is smaller and not a link.
+ */
+interface Props {
+  id: string;
+  level: 2 | 3;
+  /** Escaped HTML of the title (it may hold no-break spans). */
+  html: string;
+  href?: string | undefined;
+}
+const { id, level, html, href } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+---
+<Heading id={id} class:list={['row-title', { plain: !href }]}>
+  {href ? <a class="title-link" href={href} set:html={html} /> : <Fragment set:html={html} />}
+</Heading>
+
+<style>
+  .row-title {
+    font-size: var(--fs-row-title);
+    line-height: var(--lh-head);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .plain { font-size: var(--fs-h3); letter-spacing: 0; }
+</style>

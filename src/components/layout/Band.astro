@@ -1,0 +1,38 @@
+---
+/**
+ * A full-width horizontal band with the centred container inside.
+ * The homepage alternates ground and surface bands so each section has a visible edge.
+ * Plates inside a surface band use the ground colour as their mat.
+ */
+interface Props {
+  tone?: 'ground' | 'surface';
+  /** Two columns from 1000px up (for example Writing beside Recent). */
+  columns?: boolean;
+  /** Less space at the top, for the band that follows the hero or a page header. */
+  tight?: 'top' | 'none';
+}
+const { tone = 'ground', columns = false, tight = 'none' } = Astro.props;
+---
+<div class:list={['band', `band--${tone}`, { 'band--tight-top': tight === 'top' }]}>
+  <div class:list={['inner', 'wrap', { columns }]}>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .band { padding-block: var(--section-space); }
+  .band--tight-top { padding-top: var(--s-8); }
+  .band--surface {
+    background: var(--surface);
+    border-block: var(--border-thin);
+  }
+  /* Two neighbouring ground bands share one run of space, not two. */
+  .band--ground + .band--ground { padding-top: 0; }
+  .columns { display: grid; gap: var(--section-space) var(--s-8); --section-gap: 0; }
+  @media (min-width: 1000px) {
+    .columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .band--tight-top { padding-top: var(--s-7); }
+  }
+</style>

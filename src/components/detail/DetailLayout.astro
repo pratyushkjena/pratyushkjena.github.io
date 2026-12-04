@@ -1,0 +1,45 @@
+---
+/**
+ * The frame of a detail page, About and a post. From 1000px up: "On this page" in the
+ * left column, the header block and the sections on the right. Below 1000px: the header
+ * block, then "On this page" as one row, then the sections.
+ * Slots: `top` (breadcrumb, full width), `header`, and the default slot (sections, pager).
+ */
+import OnThisPage from './OnThisPage.astro';
+
+interface Props {
+  toc: { id: string; name: string }[];
+}
+const { toc } = Astro.props;
+---
+<div class="detail wrap">
+  {Astro.slots.has('top') && <div class="top"><slot name="top" /></div>}
+  <div class="grid">
+    <div class="head"><slot name="header" /></div>
+    {toc.length > 0 && <div class="side"><OnThisPage items={toc} /></div>}
+    <div class="main"><slot /></div>
+  </div>
+</div>
+
+<style>
+  .detail { padding-top: var(--s-6); padding-bottom: var(--s-9); }
+  .top { margin-bottom: var(--s-5); }
+  .side { margin-top: var(--s-6); }
+  @media (min-width: 1000px) {
+    .grid {
+      display: grid;
+      grid-template-columns: var(--aside) minmax(0, 1fr);
+      grid-template-areas: "side head" "side main";
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gap);
+    }
+    .head { grid-area: head; }
+    .side { grid-area: side; margin-top: 0; }
+    .main { grid-area: main; }
+    /* The list stays in view while the page scrolls past. */
+    .side { align-self: stretch; }
+  }
+  @media (max-width: 640px) {
+    .detail { padding-top: var(--s-5); padding-bottom: var(--s-8); }
+  }
+</style>

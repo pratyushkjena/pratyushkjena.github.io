@@ -1,0 +1,37 @@
+---
+/**
+ * A row of links for one paper or project. The first item can be "Read more"
+ * with an arrow (to the detail page); the rest are the external links.
+ */
+import { labels } from '../../config/site';
+import ArrowLink from './ArrowLink.astro';
+import TextLink from './TextLink.astro';
+
+interface Props {
+  links: { label: string; url: string }[];
+  /** Names the row for screen readers, for example "Links for EpiSAM". */
+  label: string;
+  /** The detail page; adds "Read more" first. */
+  readMore?: { href: string; context: string } | undefined;
+}
+const { links, label, readMore } = Astro.props;
+---
+{(links.length > 0 || readMore) && (
+  <ul class="linkrow" aria-label={label}>
+    {readMore && <li class="more"><ArrowLink href={readMore.href} context={readMore.context}>{labels.readMore}</ArrowLink></li>}
+    {links.map((l) => <li><TextLink href={l.url}>{l.label}</TextLink></li>)}
+  </ul>
+)}
+
+<style>
+  .linkrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-1) 18px;
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    font-weight: 600;
+  }
+  .more { margin-right: var(--s-1); }
+</style>

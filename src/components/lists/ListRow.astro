@@ -1,0 +1,36 @@
+---
+/**
+ * The frame every list row shares: a left column (a label or a picture) and the text.
+ * Rows are separated by a 1px rule. On phones the left column moves above the text.
+ */
+interface Props {
+  /** `label`: about 130px for the venue; `thumb`: 240px for a picture. */
+  aside: 'label' | 'thumb';
+  labelledby: string;
+}
+const { aside, labelledby } = Astro.props;
+---
+<article class:list={['row', `row--${aside}`]} aria-labelledby={labelledby}>
+  <div class="aside"><slot name="aside" /></div>
+  <div class="main"><slot /></div>
+</article>
+
+<style>
+  .row {
+    display: grid;
+    column-gap: var(--s-6);
+    row-gap: var(--s-2);
+    padding-block: var(--s-6);
+    border-top: var(--border-thin);
+  }
+  .row:first-child { border-top: 0; }
+  .row--label { grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; }
+  .row--thumb { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
+  .main > :global(* + *) { margin-top: var(--s-2); }
+  .main > :global(.linkrow) { margin-top: var(--s-4); }
+  .main :global(.summary) { max-width: var(--measure); text-wrap: pretty; }
+  @media (max-width: 640px) {
+    .row--label, .row--thumb { grid-template-columns: minmax(0, 1fr); }
+    .row--thumb { row-gap: var(--s-4); }
+  }
+</style>

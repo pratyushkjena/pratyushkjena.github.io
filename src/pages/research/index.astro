@@ -1,0 +1,24 @@
+---
+/** /research/: every paper, newest first, then the work in progress. */
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Band from '../../components/layout/Band.astro';
+import Section from '../../components/layout/Section.astro';
+import PaperList from '../../components/lists/PaperList.astro';
+import CurrentWorkList from '../../components/lists/CurrentWorkList.astro';
+import { groups } from '../../config/site';
+import { countLine, getCurrentWork, getPapers } from '../../lib/content';
+
+const g = groups.research;
+const papers = await getPapers();
+const work = getCurrentWork();
+---
+<BaseLayout title={g.title} description={g.description} path={g.href} current="research">
+  <Band tight="top">
+    <Section title={g.title} id="research" level={1} note={countLine('research', papers)}>
+      <PaperList papers={papers} headingLevel={2} />
+    </Section>
+    <Section title={work.heading} id={work.id}>
+      <CurrentWorkList entries={work.entries} />
+    </Section>
+  </Band>
+</BaseLayout>

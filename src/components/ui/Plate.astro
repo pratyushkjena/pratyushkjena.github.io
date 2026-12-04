@@ -1,0 +1,121 @@
+---
+/**
+ * A figure on a mat. `detail` and `narrow` plates carry their caption and credit;
+ * a `thumb` plate is the fixed-size picture in project lists and has no caption.
+ * Diagrams are contained in their box, never cropped.
+ * A `thumb` plate without a figure shows `tile` (the project name) set on the mat instead,
+ * so a project with no picture keeps the same row shape.
+ * Without a figure or a tile, the plate holds what is in its slot (a drawn chart) on the same mat.
+ */
+import Picture from './Picture.astro';
+import type { Figure } from '../../lib/content';
+import { prose } from '../../lib/typeset';
+
+/** Image widths for each layout; `sizes` mirrors the CSS (container 1120px, aside 200px, gap 40px). */
+const LAYOUTS = {
+  detail: {
+    widths: [400, 800, 1200, 1600],
+    sizes: '(min-width: 1120px) 788px, (min-width: 1000px) calc(100vw - 332px), (min-width: 481px) calc(100vw - 92px), calc(100vw - 68px)',
+  },
+  narrow: {
+    widths: [400, 800, 1200],
+    sizes: '(min-width: 681px) 532px, (min-width: 481px) calc(100vw - 92px), calc(100vw - 68px)',
+  },
+  thumb: {
+    widths: [240, 480, 720, 960],
+    sizes: '(min-width: 641px) 220px, (min-width: 481px) calc(100vw - 84px), calc(100vw - 60px)',
+  },
+} as const;
+
+type Props =
+  | { figure: Figure; layout: keyof typeof LAYOUTS; loading?: 'lazy' | 'eager'; tile?: undefined; caption?: undefined }
+  | { figure?: undefined; layout: 'thumb'; tile: string; loading?: undefined; caption?: undefined }
+  /** Drawn content in the slot; `caption` is shown on detail plates. */
+  | { figure?: undefined; layout: 'detail' | 'thumb'; tile?: undefined; loading?: undefined; caption?: string };
+
+const { figure, layout, loading = 'lazy', tile, caption } = Astro.props;
+const l = LAYOUTS[layout];
+const photo = figure?.kind === 'photo';
+/** A figure with its own dark variant is never dimmed; other figures are dimmed a little in the dark theme. */
+const themed = Boolean(figure?.srcDark);
+const thumb = layout === 'thumb';
+---
+{tile !== undefined ? (
+  <div class="plate plate--thumb" aria-hidden="true">
+    <div class="mat"><div class="box tile"><span>{tile}</span></div></div>
+  </div>
+) : !figure ? (
+  <figure class:list={['plate', `plate--${layout}`, 'plate--drawn']}>
+    <div class="mat"><div class:list={{ box: thumb, drawn: thumb }}><slot /></div></div>
+    {!thumb && caption && <figcaption class="caption" set:html={prose(caption)} />}
+  </figure>
+) : (
+<figure class:list={['plate', `plate--${layout}`, { 'plate--photo': photo, 'plate--themed': themed }]}>
+  <div class="mat">
+    <div class:list={{ box: thumb }}>
+      <Picture
+        src={figure.src}
+        srcDark={figure.srcDark}
+        srcNarrow={thumb ? undefined : figure.srcNarrow}
+        alt={figure.alt}
+        widths={[...l.widths]}
+        sizes={l.sizes}
+        narrowSizes="calc(100vw - 68px)"
+        loading={loading}
+        photo={photo}
+      />
+    </div>
+  </div>
+  {!thumb && (
+    <figcaption class="caption">
+      <Fragment set:html={prose(figure.caption)} />
+      {figure.credit && <span class="credit">{figure.credit.text} <span class="nw">(<a href={figure.credit.url}>{figure.credit.license}</a>).</span></span>}
+    </figcaption>
+  )}
+</figure>
+)}
+
+<style>
+  /* Raised mat; in the dark theme a 1px edge, and white-background figures are dimmed slightly. */
+  .mat { background: var(--raised); padding: var(--mat); border: 1px solid var(--edge); border-radius: var(--radius); }
+  .plate :global(img) { width: 100%; filter: var(--figure-filter); }
+  .plate--themed :global(img) { filter: none; }
+  /* A photograph fills its plate and is never dimmed. In the lists it keeps the mat, like every list picture. */
+  .plate--photo:not(.plate--thumb) .mat { padding: 0; background: none; border: 0; }
+  .plate--photo :global(img) { filter: none; outline: 1px solid var(--edge); outline-offset: -1px; border-radius: var(--radius); }
+  .plate--narrow { max-width: 560px; }
+  .caption {
+    margin-top: var(--s-3);
+    max-width: 52ch;
+    font-size: var(--fs-small);
+    line-height: var(--lh-meta);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .credit { display: block; color: var(--ink-3); }
+
+  /* The list picture: a fixed box, the image contained. */
+  .plate--thumb { width: 240px; }
+  .plate--thumb .mat { padding: 10px; }
+  .box { position: relative; aspect-ratio: 16 / 10; }
+  .box :global(picture) { display: contents; }
+  .box :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  /* A drawn chart: on the mat in detail plates; on the page colour in the list picture. */
+  .plate--drawn .mat { --chart-bg: var(--raised); }
+  .drawn { background: var(--ground); --chart-bg: var(--ground); }
+  .drawn > :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* The name set in the title weight, for a project without a picture. */
+  .tile {
+    display: grid;
+    place-items: center;
+    background: var(--ground);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    .plate--thumb { width: 100%; }
+    .tile { aspect-ratio: 16 / 6; }
+  }
+</style>

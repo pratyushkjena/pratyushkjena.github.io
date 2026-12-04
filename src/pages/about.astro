@@ -1,0 +1,60 @@
+---
+/** /about/: background, research (one paragraph per paper), beyond research. */
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import DetailLayout from '../components/detail/DetailLayout.astro';
+import DetailHeader from '../components/detail/DetailHeader.astro';
+import DetailSection from '../components/detail/DetailSection.astro';
+import Background from '../components/about/Background.astro';
+import CopySummary from '../components/about/CopySummary.astro';
+import ResearchThemes from '../components/about/ResearchThemes.astro';
+import Prose from '../components/ui/Prose.astro';
+import { site } from '../config/site';
+import { title, description, sectionTitles, background, researchIntro, paperTheme, efficiency, beyond, summaryFile } from '../data/about';
+import { getPapers, getProjects, projectUrl, sectionId } from '../lib/content';
+import { escapeHtml } from '../lib/typeset';
+import { personJsonLd } from '../lib/seo';
+import { ogImage } from '../lib/og';
+import portrait from '../assets/portrait/portrait-about.jpg';
+
+const papers = (await getPapers()).filter((p) => p.data.theme === paperTheme);
+const smallModel = (await getProjects()).find((p) => p.id === efficiency.smallModels.project);
+const og = await ogImage();
+const ids = {
+  background: sectionId(sectionTitles.background),
+  research: sectionId(sectionTitles.research),
+  beyond: sectionId(sectionTitles.beyond),
+};
+const toc = [
+  { id: ids.background, name: sectionTitles.background },
+  { id: ids.research, name: sectionTitles.research },
+  { id: ids.beyond, name: sectionTitles.beyond },
+];
+---
+<BaseLayout title={title} description={description} path="/about/" current="about" jsonLd={personJsonLd(og.url)}>
+  <DetailLayout toc={toc}>
+    <DetailHeader slot="header" titleHtml={escapeHtml(title)} />
+    <DetailSection id={ids.background} title={sectionTitles.background}>
+      <Background text={background} portrait={portrait} portraitAlt={site.portraitAlt} />
+    </DetailSection>
+    <CopySummary text={summaryFile.text} />
+    <DetailSection id={ids.research} title={sectionTitles.research}>
+      <ResearchThemes
+        intro={researchIntro}
+        paperTheme={paperTheme}
+        papers={papers}
+        efficiency={{
+          heading: efficiency.heading,
+          current: efficiency.current,
+          smallModels: {
+            before: efficiency.smallModels.before,
+            after: efficiency.smallModels.after,
+            project: smallModel ? { title: smallModel.data.title, href: projectUrl(smallModel) } : undefined,
+          },
+        }}
+      />
+    </DetailSection>
+    <DetailSection id={ids.beyond} title={sectionTitles.beyond}>
+      <Prose paragraphs={[beyond]} />
+    </DetailSection>
+  </DetailLayout>
+</BaseLayout>

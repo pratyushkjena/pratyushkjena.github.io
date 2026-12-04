@@ -1,0 +1,41 @@
+---
+/**
+ * The list picture of a dot plot: the same dots and reference line, no text.
+ * Drawn in a fixed 16:10 box, so it scales with the picture slot.
+ */
+import { highest, position, type DotPlotData } from '../../lib/charts';
+
+interface Props {
+  data: DotPlotData;
+  /** The accessible name of the picture. */
+  label: string;
+}
+const { data, label } = Astro.props;
+
+const W = 320;
+const H = 200;
+const PAD = 18;
+const GAP = 0.9; // a gap between groups, in rows
+const rowCount = data.groups.reduce((n, g) => n + g.rows.length, 0);
+const pitch = (H - 2 * PAD) / (rowCount - 1 + GAP * (data.groups.length - 1));
+const x = (v: number) => PAD + (position(data, v) / 100) * (W - 2 * PAD);
+const best = highest(data);
+
+let i = 0;
+const dots = data.groups.flatMap((g, gi) =>
+  g.rows.map((r) => {
+    const cy = PAD + (i++ + gi * GAP) * pitch;
+    return { cx: x(r.value), cy, best: r.value === best };
+  }),
+);
+---
+<svg class="mini" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+  {data.reference && <line class="ref" x1={x(data.reference.value)} x2={x(data.reference.value)} y1={PAD - 8} y2={H - PAD + 8} />}
+  {dots.map((d) => <circle class:list={['dot', { best: d.best }]} cx={d.cx} cy={d.cy} r={d.best ? 5.5 : 4} />)}
+</svg>
+
+<style>
+  .ref { stroke: var(--ink-3); stroke-width: 2; }
+  .dot { fill: var(--ink-2); stroke: var(--chart-bg, var(--ground)); stroke-width: 1.5; }
+  .dot.best { fill: var(--accent); }
+</style>

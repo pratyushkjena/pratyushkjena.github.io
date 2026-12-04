@@ -1,0 +1,53 @@
+---
+/**
+ * About, Research: the introduction, then one subhead per theme. Under the first theme,
+ * one paragraph per paper (from the entry's `about` field); under Efficiency, the
+ * current-work paragraph and the small-models sentence with its project link.
+ */
+import Prose from '../ui/Prose.astro';
+import { paperUrl, venueLine, type Paper } from '../../lib/content';
+import { metaList, noBreak, prose } from '../../lib/typeset';
+
+interface Props {
+  intro: string;
+  paperTheme: string;
+  papers: Paper[];
+  efficiency: {
+    heading: string;
+    current: string;
+    smallModels: { before: string; after: string; project: { title: string; href: string } | undefined };
+  };
+}
+const { intro, paperTheme, papers, efficiency } = Astro.props;
+const paperMeta = (p: Paper) => metaList([...venueLine(p), ...p.data.role].map(noBreak));
+const small = efficiency.smallModels;
+---
+<div class="themes">
+  <Prose paragraphs={[intro]} />
+
+  {papers.length > 0 && <h3 class="theme">{paperTheme}</h3>}
+  {papers.map((p) => (
+    <div class="paper">
+      <p class="paper-head"><a href={paperUrl(p)}>{p.data.shortTitle}</a><span class="label" set:html={paperMeta(p)} /></p>
+      <p class="text" set:html={prose(p.data.about)} />
+    </div>
+  ))}
+
+  <h3 class="theme">{efficiency.heading}</h3>
+  <Prose paragraphs={[efficiency.current]} />
+  <p class="text">{small.before} {small.project ? <a href={small.project.href}>{small.project.title}</a> : null} {small.after}</p>
+</div>
+
+<style>
+  .themes > :global(* + *) { margin-top: var(--s-4); }
+  .theme {
+    margin-top: var(--s-6) !important;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-head);
+  }
+  .paper { max-width: var(--measure-prose); }
+  .paper-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.7em; row-gap: 2px; }
+  .paper-head a { font-size: var(--fs-prose); font-weight: 700; }
+  .paper-head .label { min-width: 0; }
+  .text { margin-top: var(--s-1); max-width: var(--measure-prose); font-size: var(--fs-prose); line-height: var(--lh-body); text-wrap: pretty; }
+</style>

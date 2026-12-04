@@ -1,0 +1,14 @@
+---
+/** The arrow drawn as inline SVG (the font has no arrow glyph). Decorative: hidden from screen readers. */
+interface Props {
+  direction?: 'right' | 'left';
+  class?: string | undefined;
+}
+const { direction = 'right', class: className } = Astro.props;
+const d = direction === 'right' ? 'M3 8h9.5M8.5 3.5 13 8l-4.5 4.5' : 'M13 8H3.5M7.5 3.5 3 8l4.5 4.5';
+---
+<svg class:list={['arrow', className]} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+
+<style>
+  .arrow { width: 0.95em; height: 0.95em; flex: none; transition: transform var(--ease); }
+</style>

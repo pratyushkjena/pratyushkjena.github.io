@@ -1,0 +1,133 @@
+/* ---------- Tokens: colours, type scale, spacing, layout ----------
+   Components take every colour, size and space from here. */
+:root {
+  /* Colours, light theme. Text tokens meet these contrast ratios on ground, surface
+     and raised (checked by scripts/test-tokens.mjs): ink 7:1, ink-2 7:1, ink-3 4.5:1, accent 4.5:1. */
+  --ground: #FAF9F5;     /* page */
+  --surface: #F2F0EA;    /* bands */
+  --raised: #EAE7DF;     /* plates, the sticky header, picture mats */
+  --rule: #C4BDB0;       /* thin rules: 1.5:1 or more against ground and surface */
+  --rule-strong: #8A8478;/* control borders: 3:1 or more */
+  --ink: #1C1B18;
+  --ink-2: #4E4B44;      /* muted text, labels inside rows */
+  --ink-3: #6B675E;      /* quiet labels */
+  --accent: #1F5E4E;     /* links */
+  --accent-hover: #174A3D;
+  --focus: #23705C;      /* the focus ring */
+  --underline: #7FA294;  /* link underline at rest */
+  --head-rule: var(--ink);       /* the 2px rule under a section header */
+  --figure-filter: none;         /* white-background figures in the dark theme */
+  --edge: transparent;           /* a 1px edge round plates and photographs in the dark theme */
+  color-scheme: light;
+
+  --font: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale (px values tuned for Nunito). */
+  --fs-label: 12px;      /* uppercase labels */
+  --fs-small: 13px;      /* captions, footnotes, notes */
+  --fs-meta: 14.5px;     /* authors, venues, link rows, dates */
+  --fs-ui: 15px;         /* navigation, glance list */
+  --fs-body: 17px;
+  --fs-prose: 18px;      /* detail-page text */
+  --fs-h3: 19px;
+  --fs-row-title: 22px;  /* titles in lists */
+  --fs-lead: 22px;       /* summary on detail pages */
+  --fs-statement: 24px;  /* homepage statement */
+  --fs-h2-detail: 24px;  /* section heads on detail pages and About */
+  --fs-h2: 28px;         /* section heads on the homepage and index pages */
+  --fs-title: 34px;      /* page titles */
+  --fs-name: 46px;
+
+  --lh-tight: 1.2;
+  --lh-head: 1.3;
+  --lh-meta: 1.5;
+  --lh-body: 1.6;
+
+  /* Spacing. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  /* Space above a section header. */
+  --section-space: 96px;
+
+  /* Layout. */
+  --wrap: 1120px;
+  --pad: 32px;
+  --gap: 40px;
+  --aside: 200px;        /* the "On this page" column */
+  --header-h: 56px;
+  --measure: 34em;       /* running text on the homepage */
+  --measure-prose: 32em; /* running text on detail pages */
+  --mat: 14px;
+  --border-head: 2px solid var(--head-rule);
+  --border-thin: 1px solid var(--rule);
+  --radius: 2px;
+  --ease: 140ms ease-out;
+}
+:root[data-theme="dark"] {
+  /* Colours, dark theme. Text tokens: ink 7:1, ink-2 and ink-3 4.5:1, accent 7:1 on every background. */
+  --ground: #1C1B18;
+  --surface: #24231F;
+  --raised: #2C2A26;
+  --rule: #4A463F;
+  --rule-strong: #777166;
+  --ink: #E8E4DA;
+  --ink-2: #B3AC9F;
+  --ink-3: #9A9387;
+  --accent: #88CAB4;
+  --accent-hover: #ABDDCB;
+  --focus: #7EDCBF;
+  --underline: #4D6A5E;
+  --head-rule: var(--rule-strong);
+  --figure-filter: brightness(0.9);
+  --edge: var(--rule);
+  color-scheme: dark;
+}
+/* Without the theme script, follow the system setting. Keep these values equal to the block above. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground: #1C1B18;
+    --surface: #24231F;
+    --raised: #2C2A26;
+    --rule: #4A463F;
+    --rule-strong: #777166;
+    --ink: #E8E4DA;
+    --ink-2: #B3AC9F;
+    --ink-3: #9A9387;
+    --accent: #88CAB4;
+    --accent-hover: #ABDDCB;
+    --focus: #7EDCBF;
+    --underline: #4D6A5E;
+    --head-rule: var(--rule-strong);
+    --figure-filter: brightness(0.9);
+    --edge: var(--rule);
+    color-scheme: dark;
+  }
+}
+
+@media (max-width: 1119px) {
+  :root { --fs-statement: 22px; }
+}
+@media (max-width: 640px) {
+  :root {
+    --fs-body: 16px;
+    --fs-prose: 17px;
+    --fs-row-title: 19px;
+    --fs-lead: 19px;
+    --fs-statement: 19px;
+    --fs-h2-detail: 21px;
+    --fs-h2: 24px;
+    --fs-title: 27px;
+    --fs-name: 36px;
+    --section-space: 64px;
+  }
+}
+@media (max-width: 480px) {
+  :root { --pad: 20px; --fs-title: 25px; }
+}

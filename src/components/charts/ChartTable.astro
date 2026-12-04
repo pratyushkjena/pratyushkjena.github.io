@@ -1,0 +1,47 @@
+---
+/** Every value of a dot plot as a table, behind a disclosure under the chart. */
+import { labels } from '../../config/site';
+import { formatValue, type DotPlotData } from '../../lib/charts';
+
+interface Props {
+  data: DotPlotData;
+}
+const { data } = Astro.props;
+---
+<details class="values">
+  <summary>{labels.chartValues}</summary>
+  <table>
+    <thead>
+      <tr><th scope="col">{labels.chartGroup}</th><th scope="col">{labels.chartRow}</th><th scope="col" class="num">{data.measure}</th></tr>
+    </thead>
+    {data.groups.map((g) => (
+      <tbody>
+        {g.rows.map((r, i) => (
+          <tr>
+            {i === 0 && <th scope="rowgroup" rowspan={g.rows.length}>{g.name}</th>}
+            <td>{r.name}</td>
+            <td class="num">{formatValue(data, r.value)}</td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</details>
+
+<style>
+  .values { margin-top: var(--s-4); font-size: var(--fs-meta); line-height: var(--lh-meta); }
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline 1px var(--underline);
+    text-underline-offset: 3px;
+  }
+  summary:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+  table { margin-top: var(--s-3); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 24px 4px 0; text-align: left; vertical-align: top; border-top: var(--border-thin); }
+  thead th { border-top: 0; color: var(--ink-2); font-weight: 700; }
+  tbody th { font-weight: 700; }
+  .num { text-align: right; padding-right: 0; }
+</style>

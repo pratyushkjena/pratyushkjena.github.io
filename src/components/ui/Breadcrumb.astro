@@ -1,0 +1,23 @@
+---
+/** "Research / Stone inscription binarization": where a detail page sits. */
+import { labels } from '../../config/site';
+import TextLink from './TextLink.astro';
+
+interface Props {
+  parent: { label: string; href: string };
+  current: string;
+}
+const { parent, current } = Astro.props;
+---
+<nav class="breadcrumb" aria-label={labels.breadcrumb}>
+  <ol>
+    <li><TextLink href={parent.href}>{parent.label}</TextLink></li>
+    <li aria-current="page"><span class="slash" aria-hidden="true">/</span>{current}</li>
+  </ol>
+</nav>
+
+<style>
+  ol { display: flex; flex-wrap: wrap; font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 600; }
+  li[aria-current] { color: var(--ink-2); font-weight: 500; }
+  .slash { padding-inline: 0.5em; color: var(--ink-2); font-weight: 400; }
+</style>

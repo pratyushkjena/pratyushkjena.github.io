@@ -1,0 +1,17 @@
+---
+/** The papers, one row each. Used on the homepage and on /research/. */
+import PaperRow from './PaperRow.astro';
+import type { Paper } from '../../lib/content';
+
+interface Props {
+  papers: Paper[];
+  /** 3 under a section heading, 2 under the page heading. */
+  headingLevel?: 2 | 3;
+  limit?: number | undefined;
+}
+const { papers, headingLevel = 3, limit } = Astro.props;
+const shown = limit ? papers.slice(0, limit) : papers;
+---
+<div class="list">
+  {shown.map((p) => <PaperRow paper={p} headingLevel={headingLevel} />)}
+</div>

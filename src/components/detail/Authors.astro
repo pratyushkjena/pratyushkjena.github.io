@@ -1,0 +1,11 @@
+---
+/** Author list; the owner's name is emphasised and equal contribution is marked with an asterisk. */
+import type { Paper } from '../../lib/content';
+
+interface Props {
+  authors: Paper['data']['authors'];
+}
+const { authors } = Astro.props;
+const last = authors.length - 1;
+---
+<p class="meta authors">{authors.map((a, i) => (<><span class:list={[{ me: a.isOwner }, 'nw']}>{a.name}{a.equalContribution && <sup>*</sup>}</span>{i < last && ', '}</>))}</p>

@@ -1,0 +1,12 @@
+---
+/** The page for addresses that do not exist. */
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Band from '../components/layout/Band.astro';
+import Section from '../components/layout/Section.astro';
+import { labels } from '../config/site';
+---
+<BaseLayout title={labels.notFoundTitle} description={labels.notFound} path="/404.html" noindex>
+  <Band tight="top">
+    <Section title={labels.notFound} id="not-found" level={1} link={{ label: labels.goHome, href: '/' }} />
+  </Band>
+</BaseLayout>

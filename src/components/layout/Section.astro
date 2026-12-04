@@ -1,0 +1,53 @@
+---
+/**
+ * A section with a clear header: the heading, an optional quiet note beside it,
+ * and an optional link to the full list on the right. A 2px rule sits under the header row.
+ * Level 1 is the heading of an index page.
+ */
+import ArrowLink from '../ui/ArrowLink.astro';
+
+interface Props {
+  title: string;
+  /** Used for the heading id and as the section anchor. */
+  id: string;
+  note?: string | undefined;
+  link?: { label: string; href: string } | undefined;
+  level?: 1 | 2;
+  /** The 2px rule under the header row. Leave it off for a page heading whose content is more sections. */
+  rule?: boolean;
+}
+const { title, id, note, link, level = 2, rule = true } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
+---
+<section class="section" id={id} aria-labelledby={`${id}-h`}>
+  <div class:list={['head', { 'head--rule': rule }]}>
+    <Heading id={`${id}-h`} class:list={['title', { 'title--page': level === 1 }]}>{title}</Heading>
+    {note && <p class="note">{note}</p>}
+    {link && <ArrowLink href={link.href} class="all">{link.label}</ArrowLink>}
+  </div>
+  <slot />
+</section>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--s-4);
+    row-gap: var(--s-1);
+  }
+  .head--rule { padding-bottom: var(--s-3); border-bottom: var(--border-head); }
+  /* Space between sections; a two-column band sets --section-gap to 0. */
+  .section + .section { margin-top: var(--section-gap, var(--section-space)); }
+  /* Sections inside a page section (groups on the projects page). */
+  .head + .section { margin-top: var(--s-6); }
+  .section > .section + .section { margin-top: var(--s-8); }
+  .title {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.01em;
+  }
+  .title--page { font-size: var(--fs-title); }
+  .note { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); }
+  .head :global(.all) { margin-left: auto; }
+</style>

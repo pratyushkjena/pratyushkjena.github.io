@@ -1,0 +1,52 @@
+---
+/**
+ * The header block of a detail page: the title, and for a paper or project the
+ * authors, the meta line, a note, the links and a footnote. About and posts use parts of it.
+ */
+import Authors from './Authors.astro';
+import LinkRow from '../ui/LinkRow.astro';
+import type { Paper } from '../../lib/content';
+
+interface Props {
+  /** Escaped HTML of the title (it may hold no-break spans). */
+  titleHtml: string;
+  authors?: Paper['data']['authors'] | undefined;
+  /** HTML of the meta line (venue, roles, award; or kind, year, collaborators). */
+  metaHtml?: string | undefined;
+  note?: string | undefined;
+  links?: { label: string; url: string }[];
+  linksLabel?: string;
+  /** A quiet link after the links, for example where the figures are. */
+  figuresNote?: { text: string; url: string } | undefined;
+  footnote?: string | undefined;
+}
+const { titleHtml, authors, metaHtml, note, links = [], linksLabel = '', figuresNote, footnote } = Astro.props;
+---
+<header class="detail-header">
+  <h1 id="page-title" class="title" set:html={titleHtml} />
+  {authors && <Authors authors={authors} />}
+  {metaHtml && <p class="label meta-line" set:html={metaHtml} />}
+  {note && <p class="note">{note}</p>}
+  {links.length > 0 && <div class="links"><LinkRow links={links} label={linksLabel} /></div>}
+  {figuresNote && <p class="note"><a href={figuresNote.url}>{figuresNote.text}</a></p>}
+  {footnote && <p class="footnote"><sup>*</sup> {footnote}</p>}
+</header>
+
+<style>
+  .title {
+    max-width: 26em;
+    font-size: var(--fs-title);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .detail-header > * + * { margin-top: var(--s-3); }
+  .detail-header > :global(.authors) { margin-top: var(--s-4); }
+  .meta-line { color: var(--ink-2); }
+  .note { font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); max-width: var(--measure); }
+  .links { margin-top: var(--s-5); }
+  /* On the narrowest phones a long kept-together phrase may break at its hyphens. */
+  @media (max-width: 359px) {
+    .title :global(.nw) { white-space: normal; }
+  }
+</style>

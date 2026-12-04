@@ -1,0 +1,63 @@
+---
+/**
+ * "On this page": the sections of a detail page. From 1000px up it is a sticky list in
+ * the left column, and the section in view is marked (src/scripts/toc.ts). Below 1000px
+ * it is one wrapping row of links under the header block. Without JS the links still work.
+ */
+import { labels } from '../../config/site';
+
+interface Props {
+  items: { id: string; name: string }[];
+}
+const { items } = Astro.props;
+---
+<nav class="toc" aria-labelledby="toc-label" data-toc>
+  <p id="toc-label" class="label toc-label">{labels.onThisPage}</p>
+  <ul>
+    {items.map((item) => <li><a href={`#${item.id}`}>{item.name}</a></li>)}
+  </ul>
+</nav>
+
+<script>
+  import '../../scripts/toc';
+</script>
+
+<style>
+  .toc-label { color: var(--ink-3); }
+  a { color: var(--ink-2); font-weight: 600; }
+  a:hover, a:focus-visible { color: var(--ink); text-decoration-color: var(--accent); }
+  a[aria-current] { color: var(--ink); font-weight: 700; }
+
+  /* Below 1000px: one wrapping row under a rule; the first section's rule closes it. */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--s-2) var(--s-4);
+    padding-top: var(--s-3);
+    border-top: var(--border-thin);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+  }
+  ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+
+  /* From 1000px: a sticky list with a rail; the current item has a 2px accent bar. */
+  @media (min-width: 1000px) {
+    .toc {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    ul { display: block; margin-top: var(--s-3); border-left: var(--border-thin); }
+    li + li { margin-top: 2px; }
+    a {
+      display: block;
+      margin-left: -1px;
+      padding: 5px 0 5px var(--s-4);
+      border-left: 2px solid transparent;
+    }
+    a[aria-current] { border-left-color: var(--accent); }
+  }
+</style>

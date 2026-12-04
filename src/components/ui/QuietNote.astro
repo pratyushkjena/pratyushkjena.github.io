@@ -1,0 +1,22 @@
+---
+/** One quiet line after a list, optionally followed by an arrow link. */
+import ArrowLink from './ArrowLink.astro';
+
+interface Props {
+  text: string;
+  link?: { label: string; href: string } | undefined;
+}
+const { text, link } = Astro.props;
+---
+<p class="quiet">{text}{link && <> <ArrowLink href={link.href}>{link.label}</ArrowLink></>}</p>
+
+<style>
+  .quiet {
+    padding-top: var(--s-4);
+    border-top: var(--border-thin);
+    font-size: var(--fs-meta);
+    line-height: var(--lh-meta);
+    color: var(--ink-2);
+  }
+  .quiet :global(.arrow-link) { margin-left: var(--s-2); }
+</style>

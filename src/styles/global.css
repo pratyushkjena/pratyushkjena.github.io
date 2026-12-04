@@ -1,0 +1,4 @@
+/* The only global styles: the font face, the tokens and the base rules. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";

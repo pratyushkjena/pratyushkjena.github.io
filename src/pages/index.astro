@@ -1,0 +1,59 @@
+---
+/** The homepage: the short version. Each section links to its full page. */
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Band from '../components/layout/Band.astro';
+import Section from '../components/layout/Section.astro';
+import Hero from '../components/home/Hero.astro';
+import Timeline from '../components/home/Timeline.astro';
+import PaperList from '../components/lists/PaperList.astro';
+import ProjectList from '../components/lists/ProjectList.astro';
+import WritingList from '../components/lists/WritingList.astro';
+import QuietNote from '../components/ui/QuietNote.astro';
+import { site, groups, labels } from '../config/site';
+import { intro, availability, glance, projectsNote, recent } from '../data/home';
+import { countLine, getCurrentWork, getHomeProjects, getPapers, getWriting } from '../lib/content';
+import { personJsonLd } from '../lib/seo';
+import { ogImage } from '../lib/og';
+import portrait from '../assets/portrait/portrait-hero.jpg';
+
+const papers = await getPapers();
+const projects = await getHomeProjects();
+const writing = await getWriting();
+const work = getCurrentWork();
+const og = await ogImage();
+---
+<BaseLayout description={site.description} path="/" jsonLd={personJsonLd(og.url)}>
+  <Hero
+    name={site.name}
+    roleLine={site.roleLine}
+    statement={site.statement}
+    intro={intro}
+    availability={availability}
+    about={{ label: labels.moreAboutMe, href: '/about/' }}
+    portrait={portrait}
+    portraitAlt={site.portraitAlt}
+    glance={glance}
+  />
+
+  <Band tone="surface" tight="top">
+    <Section title={groups.research.title} id="research" note={countLine('research', papers)} link={{ label: groups.research.all, href: groups.research.href }}>
+      <PaperList papers={papers} limit={3} />
+      <QuietNote text={work.teaser} link={{ label: work.link, href: `${groups.research.href}#${work.id}` }} />
+    </Section>
+  </Band>
+
+  <Band tone="ground">
+    <Section title={groups.projects.title} id="projects" note={projectsNote} link={{ label: groups.projects.all, href: groups.projects.href }}>
+      <ProjectList projects={projects} />
+    </Section>
+  </Band>
+
+  <Band tone="surface" columns>
+    <Section title={groups.writing.title} id="writing" link={{ label: groups.writing.all, href: groups.writing.href }}>
+      <WritingList items={writing.items} empty={writing.empty} />
+    </Section>
+    <Section title={labels.recent} id="recent">
+      <Timeline items={recent} />
+    </Section>
+  </Band>
+</BaseLayout>

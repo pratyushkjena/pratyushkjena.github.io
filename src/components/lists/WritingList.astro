@@ -1,0 +1,56 @@
+---
+/**
+ * Writing: date, title and one line each. External items come first, then posts,
+ * newest first. While no post is published, the empty-state line follows the list.
+ */
+import { labels } from '../../config/site';
+import type { WritingItem } from '../../lib/content';
+import { typeset } from '../../lib/typeset';
+
+interface Props {
+  items: WritingItem[];
+  /** Shown after the list while no post is published. */
+  empty?: string | undefined;
+  headingLevel?: 2 | 3;
+}
+const { items, empty, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<div class="list">
+  {items.map((w, i) => (
+    <article class="entry" aria-labelledby={`writing-${i + 1}`}>
+      <p class="date">{w.date}</p>
+      <div>
+        <Heading id={`writing-${i + 1}`} class="title"><a class="title-link" href={w.url}>{w.title}</a>{w.draft && <span class="label draft">{labels.draft}</span>}</Heading>
+        <p class="desc" set:html={typeset(w.description)} />
+      </div>
+    </article>
+  ))}
+  {empty && <p class="empty">{empty}</p>}
+</div>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: var(--s-5);
+    align-items: baseline;
+    padding-block: var(--s-5);
+    border-top: var(--border-thin);
+  }
+  .entry:first-child { border-top: 0; }
+  .date { font-size: var(--fs-meta); line-height: var(--lh-meta); font-weight: 700; color: var(--ink-2); }
+  .title { font-size: var(--fs-h3); line-height: var(--lh-head); }
+  .draft { margin-left: var(--s-3); }
+  .desc { margin-top: var(--s-1); max-width: var(--measure); font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--ink-2); text-wrap: pretty; }
+  .empty {
+    padding-top: var(--s-5);
+    padding-left: calc(96px + var(--s-5));
+    border-top: var(--border-thin);
+    color: var(--ink-3);
+  }
+  @media (max-width: 480px) {
+    .entry { grid-template-columns: 80px minmax(0, 1fr); column-gap: var(--s-4); }
+    .empty { padding-left: calc(80px + var(--s-4)); }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+/**
+ * One project: its picture on the left (a thumbnail figure, else a small chart, else its name on a tile);
+ * title, kind and year, summary and links on the right.
+ */
+import ListRow from './ListRow.astro';
+import RowTitle from './RowTitle.astro';
+import LinkRow from '../ui/LinkRow.astro';
+import { labels } from '../../config/site';
+import Plate from '../ui/Plate.astro';
+import DotPlotMini from '../charts/DotPlotMini.astro';
+import { chartThumbnail, projectMeta, projectUrl, thumbnail, type Project } from '../../lib/content';
+import { escapeHtml, metaList, noBreak, prose } from '../../lib/typeset';
+
+interface Props {
+  project: Project;
+  headingLevel: 2 | 3;
+}
+const { project, headingLevel } = Astro.props;
+const d = project.data;
+const id = `${project.id}-title`;
+const thumb = thumbnail(project);
+const chart = thumb ? undefined : chartThumbnail(project);
+const kind = metaList(projectMeta(project, { course: false }).map(noBreak));
+---
+<ListRow aside="thumb" labelledby={id}>
+  <div slot="aside">
+    {thumb ? (
+      <Plate figure={thumb} layout="thumb" />
+    ) : chart ? (
+      <Plate layout="thumb"><DotPlotMini data={chart.data} label={chart.alt} /></Plate>
+    ) : (
+      <Plate layout="thumb" tile={d.shortTitle} />
+    )}
+  </div>
+  <RowTitle id={id} level={headingLevel} href={projectUrl(project)} html={escapeHtml(d.title)} />
+  <p class="label" set:html={kind} />
+  <p class="summary" set:html={prose(d.tldr)} />
+  <LinkRow links={d.links} label={labels.linksFor(d.shortTitle)} readMore={{ href: projectUrl(project), context: labels.readMoreAbout(d.shortTitle) }} />
+</ListRow>
+

@@ -1,0 +1,29 @@
+---
+/**
+ * Work in progress, in the paper-row layout but clearly not a publication:
+ * a quiet label where the venue sits, a plain title (no link), the text. No authors, no links.
+ */
+import ListRow from './ListRow.astro';
+import RowTitle from './RowTitle.astro';
+import { escapeHtml, metaList, noBreak } from '../../lib/typeset';
+import type { CurrentWorkEntry } from '../../data/current-work';
+
+interface Props {
+  entries: readonly CurrentWorkEntry[];
+  headingLevel?: 2 | 3;
+}
+const { entries, headingLevel = 3 } = Astro.props;
+---
+<div class="list">
+  {entries.map((e, i) => (
+    <ListRow aside="label" labelledby={`current-${i + 1}`}>
+      <p slot="aside" class="label" set:html={metaList(e.label.split(' · ').map(noBreak))} />
+      <RowTitle id={`current-${i + 1}`} level={headingLevel} html={escapeHtml(e.title)} />
+      <p class="summary quiet">{e.text}</p>
+    </ListRow>
+  ))}
+</div>
+
+<style>
+  .quiet { color: var(--ink-2); }
+</style>

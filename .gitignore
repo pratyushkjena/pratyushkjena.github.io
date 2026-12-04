@@ -1,6 +1,8 @@
+# Dependencies and build output
 node_modules/
 dist/
 .astro/
+
 .env*
 *.log
 .DS_Store
@@ -8,3 +10,6 @@ dist/
 # Internal planning docs (content inventory, approval lists, source material).
 # This repo is public on GitHub, so these stay local-only. Versioned separately in planning/.git.
 planning/
+
+# Local, untracked guard lists for the tests (private strings that must never ship).
+.private/

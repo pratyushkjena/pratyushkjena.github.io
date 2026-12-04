@@ -1,0 +1,29 @@
+---
+/**
+ * One section of a detail page, About or a post: a 24px heading with a 1px rule above,
+ * then the content. The id is the anchor used by "On this page".
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<section class="dsec" id={id} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="title">{title}</h2>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .dsec { margin-top: var(--s-8); padding-top: var(--s-5); border-top: var(--border-thin); }
+  .title {
+    font-size: var(--fs-h2-detail);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.01em;
+  }
+  .body { margin-top: var(--s-4); }
+  .body > :global(* + *) { margin-top: var(--s-6); }
+  @media (max-width: 640px) {
+    .dsec { margin-top: var(--s-7); }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+/** The projects, one row each. Used on the homepage and on /projects/. */
+import ProjectRow from './ProjectRow.astro';
+import type { Project } from '../../lib/content';
+
+interface Props {
+  projects: Project[];
+  headingLevel?: 2 | 3;
+  limit?: number | undefined;
+}
+const { projects, headingLevel = 3, limit } = Astro.props;
+const shown = limit ? projects.slice(0, limit) : projects;
+---
+<div class="list">
+  {shown.map((p) => <ProjectRow project={p} headingLevel={headingLevel} />)}
+</div>
