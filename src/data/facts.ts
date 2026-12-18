@@ -7,7 +7,7 @@
 
 export const facts = {
   summary:
-    'Pratyush Jena is a researcher in multimodal machine learning at CVIT, IIIT Hyderabad. He works on vision-language models, on text in difficult images, and on efficient inference. He plans to pursue a PhD.',
+    'Pratyush Jena is a researcher in computer vision and machine learning at CVIT, IIIT Hyderabad. He works on visual text understanding and on efficient inference in vision and language models. He plans to pursue a PhD.',
   /** The ORCID line explains what the identifier is for. */
   orcidNote: 'The ORCID identifies him among people with the same name.',
   position: [
@@ -16,9 +16,11 @@ export const facts = {
     'Research intern at BharatGen since January 2026.',
   ],
   focus: [
-    'Multimodal machine learning, with a preference for hard problems that involve vision.',
-    'Efficient inference: he optimizes vision-language models for speed.',
-    'Text in difficult images: stone inscriptions and Indian-language documents.',
+    'Computer vision and machine learning.',
+    'Why models fail, and how much computation a problem needs.',
+    'Visual text understanding: stone inscriptions and Indian-language documents.',
+    'Efficient inference in vision and language models.',
+    'Also interested in visual representation learning, world models and discrete diffusion.',
   ],
   lookingFor: ['PhD positions in efficient vision and language models.'],
 };

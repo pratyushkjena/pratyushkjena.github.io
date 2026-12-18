@@ -4,8 +4,11 @@
  * on phones narrower than 400px only (see src/lib/typeset.ts).
  */
 
-export const intro =
-  'I am a fifth-year student at IIIT Hyderabad. I do research at the Center for Visual [[Information Technology (CVIT)]] with {{Ravi Kiran Sarvadevabhatla.}} Since January 2026 I am also a research intern at BharatGen. I am a curious person, and I follow hard problems into new areas. My published work is on text in difficult images. It covers worn stone inscriptions and documents in 23 Indian languages. My current work is on efficiency. I make large {{vision-language}} models run faster at a lower cost. This work is under review.';
+/** The two paragraphs under the statement. */
+export const intro = [
+  'I often find that studying where a model fails gives me more insight into its workings than studying where it performs well. A question that interests me is how much computation is actually necessary to solve a given problem. Can we make reasonable assumptions about the structure of the problem and design architectures that exploit them?',
+  'I am a fifth-year student at IIIT Hyderabad. I do research at the Center for Visual [[Information Technology (CVIT)]] with {{Ravi Kiran Sarvadevabhatla.}} Since January 2026 I am also a research intern at BharatGen. Much of my work so far has been on visual text understanding. More recently, I have been working on efficient inference in vision and language models.',
+] as const;
 
 export const availability =
   'I plan to pursue a PhD. I want to hear from groups that work on efficient vision and language models.';
@@ -32,11 +35,12 @@ export const glance: GlanceItem[] = [
     label: 'Interests',
     inline: true,
     lines: [
-      'Multimodal learning.',
-      'Vision-language models.',
+      'Computer vision.',
+      'Visual text understanding.',
       'Efficient inference.',
-      'Document and scene-text understanding.',
-      'Generative models.',
+      'Visual representation learning.',
+      'World models.',
+      'Discrete diffusion.',
     ],
   },
 ];

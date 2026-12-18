@@ -49,14 +49,13 @@ export const site = {
   url: 'https://pratyushkjena.github.io',
   /** Shown under the name on the homepage. Text inside {{ }} stays on one line. */
   roleLine: 'Dual-degree student, B.Tech and MS by Research in Computer Science. {{IIIT Hyderabad.}}',
-  /** The homepage statement: one sentence per line from 1000px up. */
+  /** The homepage statement: one sentence per line; a sentence that wraps is balanced. Text inside {{ }} stays on one line. */
   statement: [
-    'I work on multimodal machine learning.',
-    'Hard problems that involve vision interest me most.',
-    'I optimize vision-language models for speed.',
+    'I am interested in {{computer vision}} {{and machine learning.}}',
+    'I particularly enjoy understanding why {{models fail.}}',
   ],
   description:
-    'Pratyush Jena works on multimodal machine learning and optimizes vision-language models for speed.',
+    'Pratyush Jena works on computer vision and machine learning. His work covers visual text understanding and efficient inference in vision and language models.',
   affiliation: 'IIIT Hyderabad',
   email: 'pratyush.jena@research.iiit.ac.in',
   scholar: 'https://scholar.google.com/citations?user=sH0azzIAAAAJ',

@@ -9,7 +9,8 @@ import { paperUrl, venueLine, type Paper } from '../../lib/content';
 import { metaList, noBreak, prose } from '../../lib/typeset';
 
 interface Props {
-  intro: string;
+  /** The introduction, one string per paragraph. */
+  intro: readonly string[];
   paperTheme: string;
   papers: Paper[];
   efficiency: {
@@ -23,7 +24,7 @@ const paperMeta = (p: Paper) => metaList([...venueLine(p), ...p.data.role].map(n
 const small = efficiency.smallModels;
 ---
 <div class="themes">
-  <Prose paragraphs={[intro]} />
+  <Prose paragraphs={intro} />
 
   {papers.length > 0 && <h3 class="theme">{paperTheme}</h3>}
   {papers.map((p) => (

@@ -7,7 +7,7 @@ import { keepNames, typeset } from '../../lib/typeset';
 
 interface Props {
   /** Plain-text paragraphs; {{ }} and [[ ]] markers are honoured. */
-  paragraphs?: string[];
+  paragraphs?: readonly string[];
   /** Rendered Markdown. */
   html?: string;
   size?: 'body' | 'prose';

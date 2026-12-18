@@ -6,7 +6,7 @@
 export const title = 'About';
 
 export const description =
-  'Pratyush Jena is a fifth-year dual-degree student at IIIT Hyderabad. He works on multimodal machine learning. His work has two themes, text in difficult images and efficiency.';
+  'Pratyush Jena is a fifth-year dual-degree student at IIIT Hyderabad. He works on computer vision and machine learning. His work covers visual text understanding and efficient inference.';
 
 /** Section headings, in page order. */
 export const sectionTitles = {
@@ -18,8 +18,12 @@ export const sectionTitles = {
 export const background =
   'I am a fifth-year dual-degree student at IIIT Hyderabad. I study for a B.Tech and an MS by Research in Computer Science. Since 2024 I do research at the Center for Visual Information Technology (CVIT) with {{Ravi Kiran Sarvadevabhatla.}} Since January 2026 I am also a research intern at BharatGen. I plan to pursue a PhD. I want to hear from groups that work on efficient vision and language models.';
 
-export const researchIntro =
-  'I work on multimodal machine learning. Hard problems that involve vision interest me most. My work has two themes. The first theme is text in difficult images. The second theme is efficiency.';
+/** The owner's research statement, three paragraphs, before the theme subheads. */
+export const researchIntro = [
+  'I am interested in computer vision and machine learning. I particularly enjoy understanding why models fail. I often find that studying where a model fails gives me more insight into its workings than studying where it performs well.',
+  'A question that interests me is how much computation is actually necessary to solve a given problem. Can we make reasonable assumptions about the structure of the problem and design architectures that exploit them?',
+  'Much of my work so far has been on visual text understanding. More recently, I have been working on efficient inference in vision and language models. I am also interested in visual representation learning, world models and discrete diffusion.',
+] as const;
 
 /** The first theme lists the papers whose `theme` matches this heading. */
 export const paperTheme = 'Text in difficult images';

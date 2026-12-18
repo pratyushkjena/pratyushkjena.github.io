@@ -17,7 +17,8 @@ interface Props {
   name: string;
   roleLine: string;
   statement: readonly string[];
-  intro: string;
+  /** One or more paragraphs. */
+  intro: readonly string[];
   availability: string;
   about: { label: string; href: string };
   portrait: ImageMetadata;
@@ -29,8 +30,8 @@ const { name, roleLine, statement, intro, availability, about, portrait, portrai
 <section class="hero wrap" aria-labelledby="name">
   <h1 id="name" class="name">{name}</h1>
   <p class="role" set:html={typeset(roleLine)} />
-  <p class="statement">{statement.map((line, i) => (<>{i > 0 && ' '}<span class="line">{line}</span></>))}</p>
-  <p class="intro" set:html={typeset(intro)} />
+  <p class="statement">{statement.map((line, i) => (<>{i > 0 && ' '}<span class="line" set:html={typeset(line)} /></>))}</p>
+  <div class="intro">{intro.map((p) => <p set:html={typeset(p)} />)}</div>
   <p class="availability">{availability}</p>
   <p class="about"><ArrowLink href={about.href}>{about.label}</ArrowLink></p>
   <div class="links"><ProfileLinks variant="hero" /></div>
@@ -78,6 +79,7 @@ const { name, roleLine, statement, intro, availability, about, portrait, portrai
   }
   .line { display: block; text-wrap: balance; }
   .intro { margin-top: 20px; max-width: var(--measure); text-wrap: pretty; }
+  .intro > p + p { margin-top: var(--s-3); }
   .availability { margin-top: var(--s-3); max-width: var(--measure); text-wrap: pretty; }
   .about { margin-top: var(--s-3); font-size: var(--fs-meta); line-height: var(--lh-meta); }
   .links { margin-top: 20px; }
