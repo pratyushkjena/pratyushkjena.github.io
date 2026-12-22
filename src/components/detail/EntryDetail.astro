@@ -1,7 +1,8 @@
 ---
 /**
  * The detail page of one paper or project: breadcrumb, header block, "On this page",
- * the Summary section (TL;DR and lead figures), the Markdown sections with their
+ * the Summary section (TL;DR and lead figures), "My contribution" for a paper that has
+ * the owner's account of his part, the Markdown sections with their
  * figures and numbers, and previous/next within the group.
  * To add a section to a page, add a "## Heading" to the entry's Markdown file:
  * it appears here and in "On this page". Figures and charts join it with `after: Heading`.
@@ -33,7 +34,13 @@ const group = groups[groupOf(entry)];
 const { prev, next } = neighboursOf(list, entry);
 const secs = sections(entry);
 const summaryId = sectionId(labels.summary);
-const toc = [{ id: summaryId, name: labels.summary }, ...secs.map((s) => ({ id: s.id, name: s.name }))];
+/** The owner's own account of his part in a paper; shown right after the Summary. */
+const contribution = entry.collection === 'research' ? entry.data.contribution : undefined;
+const toc = [
+  { id: summaryId, name: labels.summary },
+  ...(contribution ? [{ id: labels.contributionId, name: labels.contribution }] : []),
+  ...secs.map((s) => ({ id: s.id, name: s.name })),
+];
 const layoutFor = (f: Figure) => (f.narrow ? 'narrow' : 'detail');
 const award = entry.collection === 'research' && entry.data.award ? `<span class="award">${keepTogether(entry.data.award, d.nowrap)}</span>` : '';
 const metaHtml =
@@ -51,6 +58,7 @@ const neighbour = (e: Entry | undefined) => (e ? { href: entryUrl(e), titleHtml:
     metaHtml={metaHtml}
     note={entry.collection === 'projects' ? entry.data.note : undefined}
     links={d.links}
+    internalLinks={contribution ? [{ href: `#${labels.contributionId}`, label: labels.contribution }] : []}
     linksLabel={labels.linksFor(d.shortTitle)}
     figuresNote={entry.collection === 'research' ? entry.data.figuresNote : undefined}
     footnote={entry.collection === 'research' && hasEqualContribution(entry) ? labels.equalContribution : undefined}
@@ -61,6 +69,12 @@ const neighbour = (e: Entry | undefined) => (e ? { href: entryUrl(e), titleHtml:
     {figuresAfter(entry, 'tldr').map((f, i) => <Plate figure={f} layout={layoutFor(f)} loading={i === 0 ? 'eager' : 'lazy'} />)}
     {chartsAfter(entry, 'tldr').map((c) => <ChartFigure chart={c} />)}
   </DetailSection>
+
+  {contribution && (
+    <DetailSection id={labels.contributionId} title={labels.contribution}>
+      <p class="contribution" set:html={prose(contribution)} />
+    </DetailSection>
+  )}
 
   {secs.map((s) => (
     <DetailSection id={s.id} title={s.name}>
@@ -75,6 +89,20 @@ const neighbour = (e: Entry | undefined) => (e ? { href: entryUrl(e), titleHtml:
 </DetailLayout>
 
 <style>
+  /* The owner's part, set apart quietly: the text on the surface plate with the accent bar
+     of the current "On this page" item. */
+  .contribution {
+    max-width: calc(var(--measure-prose) + 2 * var(--s-5) + 2px);
+    padding: var(--s-4) var(--s-5);
+    background: var(--surface);
+    border-left: 2px solid var(--accent);
+    font-size: var(--fs-prose);
+    line-height: var(--lh-body);
+    text-wrap: pretty;
+  }
+  @media (max-width: 480px) {
+    .contribution { padding: var(--s-3) var(--s-4); }
+  }
   .lead {
     max-width: 30em;
     font-size: var(--fs-lead);

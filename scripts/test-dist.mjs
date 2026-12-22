@@ -61,6 +61,8 @@ const notes = [];
 const siteTs = readFileSync(join(ROOT, 'src', 'config', 'site.ts'), 'utf8');
 const linkedinSet = /^\s*linkedin:\s*['"]https:\/\/[^'"]+['"]/m.test(siteTs);
 notes.push(`profile link in site.ts (linkedin) is ${linkedinSet ? 'set' : 'unset'}`);
+const resumeUrl = (siteTs.match(/^\s*resume:\s*['"](https:\/\/[^'"]+)['"]/m) || [])[1];
+notes.push(`resume link in site.ts is ${resumeUrl ? 'set' : 'unset'}`);
 const fail = (msg) => failures.push(msg);
 
 // ---------- helpers ----------
@@ -305,11 +307,31 @@ const llms = existsSync(join(DIST, 'llms.txt')) ? readFileSync(join(DIST, 'llms.
       const links = [...(b.links ?? '').matchAll(/label:\s*([^,}]+?),\s*url:\s*"([^"]+)"/g)].map((m) => ({ label: m[1].trim(), url: m[2] }));
       const row = (page.match(/<ul[^>]*aria-label="Links for [^"]*"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] ?? '';
       const shown = [...row.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => `${m[2].trim()} ${m[1]}`);
-      const want = links.map((l) => `${l.label} ${l.url}`);
+      // A paper with a contribution has the in-page link "My contribution" first.
+      const contribution = collection === 'research' ? (fm.match(/^contribution:\s*"(.+)"\s*$/m) || [])[1] : undefined;
+      const want = [...(contribution ? ['My contribution #contribution'] : []), ...links.map((l) => `${l.label} ${l.url}`)];
       if (shown.join('|') !== want.join('|')) fail(`${collection}/${slug}: link row is [${shown.join(', ')}], expected [${want.join(', ')}]`);
       const line = llms.split('\n').find((l) => l.includes(`/${collection}/${slug}/`)) ?? '';
       const at = links.map((l) => line.indexOf(`${l.label}: ${l.url}`));
       if (collection === 'projects' && (at.some((i) => i < 0) || at.some((i, k) => k > 0 && i < at[k - 1]))) fail(`llms.txt: the links of ${slug} are missing or out of order`);
+      // "My contribution": the section right after Summary, in "On this page", its text on the page and in
+      // llms.txt, and a link to it in every row of the paper (homepage and /research/). Without one: none of these.
+      if (collection === 'research') {
+        const pageIds = [...page.matchAll(/<section[^>]* id="([^"]+)"/g)].map((m) => m[1]);
+        const tocIds = [...((page.match(/<nav[^>]*data-toc[\s\S]*?<\/nav>/) || [''])[0]).matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+        const rowHref = `href="/research/${slug}/#contribution"`;
+        const rowsWithLink = ['index.html', 'research/index.html'].filter((f) => read(f).includes(rowHref));
+        if (contribution) {
+          if (pageIds[0] !== 's-summary' || pageIds[1] !== 'contribution') fail(`research/${slug}: sections start ${pageIds.slice(0, 3).join(', ')}, expected s-summary, contribution`);
+          if (tocIds[0] !== 's-summary' || tocIds[1] !== 'contribution') fail(`research/${slug}: "On this page" starts ${tocIds.slice(0, 3).join(', ')}`);
+          if (!visibleText(page).replace(/\s+/g, ' ').includes(contribution)) fail(`research/${slug}: the contribution text is not on the page`);
+          if (rowsWithLink.length !== 2) fail(`research/${slug}: the paper row links to #contribution only in ${rowsWithLink.join(', ') || 'no list'}`);
+          const bullet = llms.split('\n').find((l) => l.includes(`/research/${slug}/`)) ?? '';
+          if (!bullet.includes(`Contribution (his own words): ${contribution}`)) fail(`llms.txt: no contribution sentence for ${slug}`);
+        } else if (pageIds.includes('contribution') || rowsWithLink.length) {
+          fail(`research/${slug}: has a contribution section or link but no contribution text`);
+        }
+      }
       // Charts: every value in the table, one dot per value, the highest value marked once.
       for (const m of (b.charts ?? '').matchAll(/-\s+id:\s*([\w-]+)/g)) {
         const data = chartData(m[1]);
@@ -335,16 +357,30 @@ const llms = existsSync(join(DIST, 'llms.txt')) ? readFileSync(join(DIST, 'llms.
   notes.push(`project list pictures: ${pictures.figure} figures, ${pictures.chart} charts, ${pictures.tile} name tiles`);
 }
 
-// ---------- profile links: same order everywhere, LinkedIn after GitHub when it is set ----------
+// ---------- profile links: same order everywhere; Resume first and LinkedIn after GitHub, each when it is set ----------
 {
-  const expected = ['Google Scholar', 'GitHub', ...(linkedinSet ? [LINKEDIN] : []), 'ORCID', 'Email'];
+  const expected = [...(resumeUrl ? ['Resume'] : []), 'Google Scholar', 'GitHub', ...(linkedinSet ? [LINKEDIN] : []), 'ORCID', 'Email'];
   for (const file of htmlFiles) {
+    const rel = relative(DIST, file);
     const html = readFileSync(file, 'utf8');
-    for (const m of html.matchAll(/<ul[^>]*aria-label="Profiles and contact"[^>]*>([\s\S]*?)<\/ul>/g)) {
-      const labels = [...m[1].matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((x) => x[1]);
-      if (labels.join('|') !== expected.join('|')) fail(`${relative(DIST, file)}: profile links ${labels.join(', ')}`);
+    const lists = [...html.matchAll(/<ul[^>]*aria-label="Profiles and contact"[^>]*>([\s\S]*?)<\/ul>/g)];
+    // The footer list on every page, and the hero list on the homepage.
+    const want = rel === 'index.html' ? 2 : 1;
+    if (lists.length !== want) fail(`${rel}: ${lists.length} profile link lists, expected ${want}`);
+    for (const m of lists) {
+      const links = [...m[1].matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((x) => ({ url: decodeEntities(x[1]), label: x[2] }));
+      if (links.map((l) => l.label).join('|') !== expected.join('|')) fail(`${rel}: profile links ${links.map((l) => l.label).join(', ')}`);
+      if (resumeUrl && links[0]?.url !== resumeUrl) fail(`${rel}: the Resume link goes to ${links[0]?.url}`);
+    }
+    // The resume is a document, not a profile: never in the structured data.
+    for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+      if (resumeUrl && m[1].includes(resumeUrl)) fail(`${rel}: the resume link is in the JSON-LD`);
     }
   }
+  const line = llms.split('\n').find((l) => l.startsWith('- Resume: '));
+  if (line !== (resumeUrl ? `- Resume: ${resumeUrl}` : undefined)) fail(`llms.txt: the resume line is ${line ?? 'missing'}`);
+  // The site links to the document; it never holds a copy.
+  for (const f of walk(DIST)) if (extname(f).toLowerCase() === '.pdf') fail(`dist/${relative(DIST, f)}: a PDF is in the build`);
 }
 
 // ---------- work in progress: only in its places ----------

@@ -29,7 +29,8 @@ const year = new Date().getFullYear();
   .copy { color: var(--ink-3); }
   .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) 22px; }
   .files { display: flex; gap: var(--s-1) 22px; padding-left: 22px; border-left: var(--border-thin); }
-  @media (max-width: 640px) {
+  /* Below this width the two link lists no longer fit on one line, so they stack. */
+  @media (max-width: 700px) {
     .inner { flex-direction: column; gap: 10px; }
     .links { flex-direction: column; gap: 10px; }
     .files { padding-left: 0; border-left: 0; }

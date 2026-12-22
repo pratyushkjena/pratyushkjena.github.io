@@ -1,12 +1,13 @@
 ---
 /**
  * The profile and contact links, from profileLinks() in src/config/site.ts.
- * On phones four links break two and two, never three and one; five break three and two.
+ * On phones four links break two and two, never three and one; five break three and two,
+ * six three and three. Six links need more room for one row, so they keep the three columns up to 560px.
  */
 import { labels, profileLinks } from '../../config/site';
 
 interface Props {
-  /** `hero`: semibold, one row from 481px; `footer`: regular, smaller. */
+  /** `hero`: semibold, one row above the phone widths; `footer`: regular, smaller. */
   variant: 'hero' | 'footer';
 }
 const { variant } = Astro.props;
@@ -23,5 +24,12 @@ const links = profileLinks();
   @media (max-width: 480px) {
     .profile-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 6px var(--s-5); }
     .profile-links[data-count="5"] { grid-template-columns: repeat(3, max-content); gap: 6px 20px; }
+  }
+  @media (max-width: 560px) {
+    .profile-links[data-count="6"] { display: grid; grid-template-columns: repeat(3, max-content); gap: 6px 20px; }
+  }
+  /* Where the portrait first sits beside the text, the text column is narrow: a smaller gap keeps six links on one row. */
+  @media (min-width: 861px) and (max-width: 940px) {
+    .hero[data-count="6"] { column-gap: 20px; }
   }
 </style>

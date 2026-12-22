@@ -88,6 +88,8 @@ const research = defineCollection({
       theme: z.string(),
       /** The paragraph for the About page. */
       about: z.string(),
+      /** The owner's own account of his part in the paper: a "My contribution" section on the paper page, linked from the paper rows. */
+      contribution: z.string().optional(),
       /** A quiet line after the links when the figures live elsewhere. */
       figuresNote: z.object({ text: z.string(), url: z.string().url() }).optional(),
       figures: z.array(figure(ctx)).default([]),

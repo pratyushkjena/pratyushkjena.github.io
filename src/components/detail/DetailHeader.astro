@@ -15,19 +15,21 @@ interface Props {
   metaHtml?: string | undefined;
   note?: string | undefined;
   links?: { label: string; url: string }[];
+  /** Links within the page or site, before the external links (for example "My contribution"). */
+  internalLinks?: { href: string; label: string }[];
   linksLabel?: string;
   /** A quiet link after the links, for example where the figures are. */
   figuresNote?: { text: string; url: string } | undefined;
   footnote?: string | undefined;
 }
-const { titleHtml, authors, metaHtml, note, links = [], linksLabel = '', figuresNote, footnote } = Astro.props;
+const { titleHtml, authors, metaHtml, note, links = [], internalLinks = [], linksLabel = '', figuresNote, footnote } = Astro.props;
 ---
 <header class="detail-header">
   <h1 id="page-title" class="title" set:html={titleHtml} />
   {authors && <Authors authors={authors} />}
   {metaHtml && <p class="label meta-line" set:html={metaHtml} />}
   {note && <p class="note">{note}</p>}
-  {links.length > 0 && <div class="links"><LinkRow links={links} label={linksLabel} /></div>}
+  {(links.length > 0 || internalLinks.length > 0) && <div class="links"><LinkRow links={links} internal={internalLinks} label={linksLabel} splitOnPhones /></div>}
   {figuresNote && <p class="note"><a href={figuresNote.url}>{figuresNote.text}</a></p>}
   {footnote && <p class="footnote"><sup>*</sup> {footnote}</p>}
 </header>

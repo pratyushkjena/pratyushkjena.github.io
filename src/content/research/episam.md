@@ -24,6 +24,7 @@ links:
 figuresNote: { text: Figures are on the project page., url: "https://ihdia.iiit.ac.in/episam/" }
 tldr: EpiSAM segments individual characters in eroded inscriptions. The SAM-based model predicts each character together with its left and right neighbours. We release a densely annotated character-level dataset with the model.
 about: Binarization gives pixels. Epigraphic analysis needs characters. EpiSAM segments each character in an eroded inscription. The model predicts the target character together with its left and right neighbours. This context resolves ambiguous boundaries. We also released dense character annotations for 148 inscription images.
+contribution: "Arnav Sharma and I contributed equally to this paper. I co-developed the segmentation method. The method is based on SAM, and it predicts each character together with its left and right neighbours."
 ---
 
 ## Problem

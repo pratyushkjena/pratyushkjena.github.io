@@ -1,11 +1,19 @@
 ---
 /**
- * A row of links for one paper or project. The first item can be "Read more"
- * with an arrow (to the detail page); the rest are the external links.
+ * A row of links for one paper or project. The internal links come first: "Read more"
+ * with an arrow (to the detail page), then links within the site such as "My contribution".
+ * A slightly wider gap separates them from the external links (Paper, arXiv, Code, ...).
  */
 import { labels } from '../../config/site';
 import ArrowLink from './ArrowLink.astro';
 import TextLink from './TextLink.astro';
+
+interface InternalLink {
+  href: string;
+  label: string;
+  /** Extra words for screen readers, for example "to EpiSAM". */
+  context?: string | undefined;
+}
 
 interface Props {
   links: { label: string; url: string }[];
@@ -13,12 +21,25 @@ interface Props {
   label: string;
   /** The detail page; adds "Read more" first. */
   readMore?: { href: string; context: string } | undefined;
+  /** Links within the site, after "Read more" and before the external links. */
+  internal?: InternalLink[];
+  /** On phones, put the internal links on their own line above the external links. */
+  splitOnPhones?: boolean;
 }
-const { links, label, readMore } = Astro.props;
+const { links, label, readMore, internal = [], splitOnPhones = false } = Astro.props;
+const internalCount = (readMore ? 1 : 0) + internal.length;
+/** The last internal link carries the wider gap, when external links follow. */
+const groupEnd = (i: number) => links.length > 0 && i === internalCount - 1;
+const offset = readMore ? 1 : 0;
 ---
-{(links.length > 0 || readMore) && (
-  <ul class="linkrow" aria-label={label}>
-    {readMore && <li class="more"><ArrowLink href={readMore.href} context={readMore.context}>{labels.readMore}</ArrowLink></li>}
+{(links.length > 0 || internalCount > 0) && (
+  <ul class:list={['linkrow', { split: splitOnPhones }]} aria-label={label}>
+    {readMore && <li class:list={{ 'group-end': groupEnd(0) }}><ArrowLink href={readMore.href} context={readMore.context}>{labels.readMore}</ArrowLink></li>}
+    {internal.map((l, i) => (
+      <li class:list={['internal', { 'group-end': groupEnd(i + offset) }]}>
+        <TextLink href={l.href}>{l.label}{l.context && <span class="vh"> {l.context}</span>}</TextLink>
+      </li>
+    ))}
     {links.map((l) => <li><TextLink href={l.url}>{l.label}</TextLink></li>)}
   </ul>
 )}
@@ -33,5 +54,13 @@ const { links, label, readMore } = Astro.props;
     line-height: var(--lh-meta);
     font-weight: 600;
   }
-  .more { margin-right: var(--s-1); }
+  .internal { white-space: nowrap; }
+  .group-end { margin-right: var(--s-1); }
+  @media (max-width: 540px) {
+    .split .group-end { flex-basis: 100%; }
+  }
+  /* On the narrowest phones a slightly smaller gap keeps five links on one line. */
+  @media (max-width: 359px) {
+    .linkrow { column-gap: 16px; }
+  }
 </style>

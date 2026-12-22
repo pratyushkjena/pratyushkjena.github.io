@@ -56,6 +56,7 @@ export async function llmsText(): Promise<string> {
         `Venue: ${venueLine(p).join(', ')}`,
         ...(d.award ? [`Award: ${d.award}`] : []),
         `His role: ${d.role.join(', ')}`,
+        ...(d.contribution ? [`Contribution (his own words): ${d.contribution}`] : []),
         ...(doiUrl(p) ? [`DOI: ${doiUrl(p)}`] : []),
         `Summary: ${d.tldr}`,
       ];

@@ -30,6 +30,7 @@ numbers:
 numbersAfter: Benchmark
 tldr: Patram-Bench tests how well vision-language models read and reason over Indian documents. It contains 52,607 documents in 23 languages. The documents span 13 domains and 52 tasks.
 about: Patram-Bench tests vision-language models on Indian documents. It contains 52,607 documents in 23 languages. The 52 tasks cover perception and reasoning. The paper evaluates 29 vision-language models.
+contribution: "Anirudh Srinivasan and I contributed equally to this paper, and I am the corresponding author. I co-developed the benchmark. I benchmarked 29 vision-language models on its 52,607 documents, 23 languages and 52 tasks."
 figures:
   - src: ../../assets/figures/patram-bench/data-taxonomy.jpg
     after: tldr

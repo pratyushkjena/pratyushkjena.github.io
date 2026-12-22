@@ -7,7 +7,7 @@
  * post can be read before it is published. A build never contains them.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { groups, projectGroups, type GroupKey, type ProjectGroupKey } from '../config/site';
+import { groups, labels, projectGroups, type GroupKey, type ProjectGroupKey } from '../config/site';
 import { writingLinks, writingEmpty } from '../data/writing';
 import { currentWork } from '../data/current-work';
 import { charts } from '../data/charts';
@@ -92,6 +92,11 @@ export function getCurrentWork(): typeof currentWork {
 
 export function paperUrl(entry: Paper): string {
   return `/research/${entry.id}/`;
+}
+
+/** The "My contribution" section of a paper page, when the paper has one. */
+export function contributionUrl(entry: Paper): string | undefined {
+  return entry.data.contribution ? `${paperUrl(entry)}#${labels.contributionId}` : undefined;
 }
 
 export function projectUrl(entry: Project): string {

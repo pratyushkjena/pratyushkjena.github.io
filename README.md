@@ -91,7 +91,8 @@ Unapproved text must not go into this repository at all, because the repository 
 2. Fill in the fields. `order` sets the position in lists (1 is first; papers are newest first). `venue` is the short venue,
    `presentation` how it was presented (for example `Poster`). `role` is a list, for example
    `[Equal contribution, Corresponding author]`. `theme` is the heading it goes under on the About page.
-   `about` is its paragraph on the About page.
+   `about` is its paragraph on the About page. `contribution` (optional) is your own account of your part: it becomes
+   the "My contribution" section after the Summary, with a link to it in the paper's rows and page header.
 3. Write the sections under `## ` headings, for example `## Problem`.
 4. Put figures in `src/assets/figures/<slug>/`. List each one under `figures` with `alt`, `caption` and `after`.
    `after: tldr` puts the figure in the Summary; `after: Result` puts it after the Result section.
@@ -157,7 +158,9 @@ The list of names is in `src/lib/typeset.ts`.
 
 ## Profile links
 
-`site.ts` has an optional `linkedin` field. When it holds a URL, the link shows after GitHub in the hero, in the footer and in `/llms.txt`.
+`profileLinks()` in `site.ts` gives the links in the hero, in the footer of every page and in `/llms.txt`.
+Two fields are optional. When `linkedin` holds a URL, that link shows after GitHub. When `resume` holds a URL, `Resume` shows first.
+Set a field to `undefined` to hide its link everywhere. The resume is only a link: do not put the file in this repository.
 
 ## Build and test
 

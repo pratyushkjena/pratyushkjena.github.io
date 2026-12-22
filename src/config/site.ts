@@ -66,6 +66,12 @@ export const site = {
    * When it is set, the link appears after GitHub in the hero and in the footer.
    */
   linkedin: 'https://www.linkedin.com/in/pratyush-jena-13b075170' as string | undefined,
+  /**
+   * Resume, a link to a document kept outside this repository. Leave it undefined to hide the link everywhere.
+   * When it is set, the link comes first in the hero, in the footer and in /llms.txt.
+   * It is a document, not a profile, so it is not in the structured data (`sameAs` in src/lib/seo.ts).
+   */
+  resume: 'https://drive.google.com/file/d/1iRBsCchpSqw8shGXT1W0_rc9A0kPLYf8/view?usp=sharing' as string | undefined,
   portraitAlt: 'Pratyush Jena at a viewpoint above a lake, in a black CVIT hoodie.',
 } as const;
 
@@ -120,6 +126,9 @@ export const labels = {
   moreAboutMe: 'More about me',
   onThisPage: 'On this page',
   summary: 'Summary',
+  /** The section on a paper page with the owner's part in the paper, its id, and the link to it. */
+  contribution: 'My contribution',
+  contributionId: 'contribution',
   previous: 'Previous',
   next: 'Next',
   recent: 'Recent',
@@ -143,6 +152,7 @@ export const labels = {
   /** Screen-reader names built from an entry's short title. */
   linksFor: (name: string) => `Links for ${name}`,
   readMoreAbout: (name: string) => `about ${name}`,
+  contributionTo: (name: string) => `to ${name}`,
   inNumbers: (name: string) => `${name} in numbers`,
 } as const;
 
@@ -154,10 +164,9 @@ export const files = {
 
 /** Profile and contact links, in display order. */
 export function profileLinks(): ProfileLink[] {
-  const links: ProfileLink[] = [
-    { label: 'Google Scholar', url: site.scholar },
-    { label: 'GitHub', url: site.github },
-  ];
+  const links: ProfileLink[] = [];
+  if (site.resume) links.push({ label: 'Resume', url: site.resume });
+  links.push({ label: 'Google Scholar', url: site.scholar }, { label: 'GitHub', url: site.github });
   if (site.linkedin) links.push({ label: 'LinkedIn', url: site.linkedin });
   links.push({ label: 'ORCID', url: site.orcid }, { label: 'Email', url: `mailto:${site.email}` });
   return links;

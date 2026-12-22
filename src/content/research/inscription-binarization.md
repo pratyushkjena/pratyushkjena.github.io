@@ -23,6 +23,7 @@ links:
   - { label: Code, url: "https://github.com/ihdia/shilalekhya-binarization" }
 tldr: We size each training patch from the characters in the inscription image. An Attention U-Net trained with these patches binarizes badly worn stone inscriptions. The model generalizes zero-shot to scripts that are absent from training.
 about: Fixed-size patches fail on stone inscriptions because the character size changes from one image to the next. We set the patch size from the estimated character height. An Attention U-Net trained on these patches binarizes badly worn inscriptions. The model trains on one Indic script and generalizes zero-shot to other scripts. The paper was a runner-up for the Best Oral Paper Award.
+contribution: "I am the first author, and I led this work. I led the development of the character-context-aware patching strategy. This strategy sets the size of each training patch from the characters in the image. I presented the paper as an oral talk at ICVGIP 2025."
 figures:
   - src: ../../assets/figures/inscription-binarization/patches.png
     srcNarrow: ../../assets/figures/inscription-binarization/patches-stacked.png

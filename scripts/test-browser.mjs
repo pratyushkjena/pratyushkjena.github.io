@@ -217,6 +217,32 @@ try {
     await context.close();
   }
 
+  // 3b2. "My contribution": the link in a paper row and the in-page link in the page header land the
+  // section just below the sticky header; from 1000px up "On this page" marks it.
+  for (const [width, from, selector] of [
+    [1440, '/research/', 'a[href="/research/inscription-binarization/#contribution"]'],
+    [390, '/', 'a[href="/research/inscription-binarization/#contribution"]'],
+    [1440, '/research/patram-bench/', 'header.detail-header a[href="#contribution"]'],
+    [390, '/research/episam/', 'header.detail-header a[href="#contribution"]'],
+  ]) {
+    const context = await browser.newContext({ viewport: { width, height: width < 700 ? 844 : 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(origin + from);
+    await page.click(selector);
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(300);
+    const r = await page.evaluate(() => ({
+      url: location.pathname + location.hash,
+      top: Math.round(document.getElementById('contribution').getBoundingClientRect().top),
+      hb: Math.round(document.querySelector('[data-site-header]').getBoundingClientRect().bottom),
+      marked: document.querySelector('[data-toc] a[aria-current]')?.textContent?.trim() ?? null,
+    }));
+    if (!r.url.endsWith('#contribution') || r.top < r.hb || r.top > r.hb + 60) fail(`"My contribution" from ${from} @${width}: ${JSON.stringify(r)}`);
+    if (width >= 1000 && r.marked !== 'My contribution') fail(`"My contribution" from ${from} @${width}: "On this page" marks ${r.marked}`);
+    console.log(`"My contribution" from ${from} @${width}: ${r.url}, section top ${r.top}px, header bottom ${r.hb}px, marked ${r.marked}`);
+    await context.close();
+  }
+
   // 3c. "On this page" marks the section in view (from 1000px up, where the list is sticky).
   {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
@@ -225,7 +251,7 @@ try {
     const current = () => page.evaluate(() => document.querySelector('[data-toc] a[aria-current]')?.textContent?.trim() ?? null);
     const seen = { top: await current() };
     const sticky = await page.evaluate(() => getComputedStyle(document.querySelector('[data-toc]')).position);
-    for (const name of ['Result', 'Approach', 'Award']) {
+    for (const name of ['Result', 'Approach', 'My contribution', 'Award']) {
       await page.click(`[data-toc] a:text-is("${name}")`);
       await page.waitForTimeout(250);
       seen[name] = await current();
