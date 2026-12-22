@@ -96,6 +96,8 @@ Unapproved text must not go into this repository at all, because the repository 
 3. Write the sections under `## ` headings, for example `## Problem`.
 4. Put figures in `src/assets/figures/<slug>/`. List each one under `figures` with `alt`, `caption` and `after`.
    `after: tldr` puts the figure in the Summary; `after: Result` puts it after the Result section.
+   Mark one figure `thumbnail: true` to show it beside the paper in the lists (the whole figure, never a crop);
+   without one the list shows the short title on a plain tile.
 5. A figure that is not your own needs `credit` (text, licence and licence URL).
 6. Run `npm run build` and `npm test`.
 
@@ -151,6 +153,8 @@ Links are underlined at rest; titles that are links stay in the ink colour.
 
 In `src/data/*.ts` and `src/config/site.ts`, text between `{{` and `}}` does not break across lines.
 Text between `[[` and `]]` does not break on screens narrower than 400px.
+In the homepage introduction and in the About text, `[label](https://address)` makes a link to another site
+and `[label](/path/)` a link to a page of this site.
 It fixes one short line in the homepage intro on phones.
 In an entry, list such phrases under `nowrap`.
 In running text, hyphenated names such as DM-VIO and dates such as "20 December" never break.

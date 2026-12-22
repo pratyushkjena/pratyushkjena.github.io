@@ -11,7 +11,7 @@ note: It began as a course mini-project.
 links:
   - { label: Code, url: "https://github.com/pratyushkjena/Cognita-Mini-SLM" }
   - { label: Technical report, url: "https://github.com/pratyushkjena/Cognita-Mini-SLM/blob/main/docs/REPORT.md" }
-tldr: Cognita-Mini is a 167M-parameter language model for English, Odia and Dogri. I trained it from scratch on 2.42B tokens with its own 32k tokenizer. The weights and an instruction-tuned LoRA adapter are public.
+tldr: Cognita-Mini is a 167M-parameter language model for English and Odia, with a small share of Dogri. I trained it from scratch on 2.42B tokens with its own 32k tokenizer. The weights and an instruction-tuned LoRA adapter are public.
 numbers:
   - { value: 167M, label: parameters }
   - { value: 2.42B, label: training tokens }

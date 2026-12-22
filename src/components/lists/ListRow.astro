@@ -1,10 +1,10 @@
 ---
 /**
- * The frame every list row shares: a left column (a label or a picture) and the text.
+ * The frame every list row shares: a left column (a picture, or a short label) and the text.
  * Rows are separated by a 1px rule. On phones the left column moves above the text.
  */
 interface Props {
-  /** `label`: about 130px for the venue; `thumb`: 240px for a picture. */
+  /** `thumb`: 240px for a picture (papers and projects); `label`: about 130px for a short label. */
   aside: 'label' | 'thumb';
   labelledby: string;
 }

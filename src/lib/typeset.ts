@@ -3,6 +3,8 @@
  * Text inside {{ }} is kept on one line (rendered as <span class="nw">).
  * Text inside [[ ]] is kept on one line only on screens narrower than 400px
  * (rendered as <span class="nw-sm">), to fix one known short line on phones.
+ * [label](https://address) makes a link to another site (a person's or a group's page),
+ * and [label](/path/) a link to a page of this site.
  */
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -11,9 +13,13 @@ export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
 }
 
-/** Escape the text and turn {{phrase}} and [[phrase]] into no-break spans. */
+/** [label](https://address) or [label](/path/). */
+const LINK = /\[([^\[\]]+?)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g;
+
+/** Escape the text; turn [label](address) into a link, and {{phrase}} and [[phrase]] into no-break spans. */
 export function typeset(text: string): string {
   return escapeHtml(text)
+    .replace(LINK, '<a href="$2">$1</a>')
     .replace(/\{\{(.+?)\}\}/g, '<span class="nw">$1</span>')
     .replace(/\[\[(.+?)\]\]/g, '<span class="nw-sm">$1</span>');
 }

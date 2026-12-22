@@ -1,6 +1,6 @@
 /**
  * About-page copy. The paper paragraphs come from the research entries (field `about`).
- * Text inside {{ }} stays on one line.
+ * Text inside {{ }} stays on one line. [label](address) makes a link (see src/lib/typeset.ts).
  */
 
 export const title = 'About';
@@ -16,19 +16,20 @@ export const sectionTitles = {
 } as const;
 
 export const background =
-  'I am a fifth-year dual-degree student at IIIT Hyderabad. I study for a B.Tech and an MS by Research in Computer Science. Since 2024 I do research at the Center for Visual Information Technology (CVIT) with {{Ravi Kiran Sarvadevabhatla.}} Since January 2026 I am also a research intern at BharatGen. I plan to pursue a PhD. I want to hear from groups that work on efficient vision and language models.';
+  'I am a fifth-year dual-degree student at IIIT Hyderabad. I study for a B.Tech and an MS by Research in Computer Science. I have done research at the Center for Visual Information Technology (CVIT) with {{[Ravi Kiran Sarvadevabhatla](https://ravika.github.io/)}} since 2024. I have also been a research intern at [BharatGen](https://bharatgen.com/) since January 2026. I am looking for a PhD position that starts after I graduate in 2027. Vision-language models are the setting I know best, but I care more about the question than the domain.';
 
-/** The owner's research statement, three paragraphs, before the theme subheads. */
+/** The owner's research statement, before the theme subheads: the question, then how each work is a case of it. */
 export const researchIntro = [
   'I am interested in computer vision and machine learning. I particularly enjoy understanding why models fail. I often find that studying where a model fails gives me more insight into its workings than studying where it performs well.',
-  'A question that interests me is how much computation is actually necessary to solve a given problem. Can we make reasonable assumptions about the structure of the problem and design architectures that exploit them?',
-  'Much of my work so far has been on visual text understanding. More recently, I have been working on efficient inference in vision and language models. I am also interested in visual representation learning, world models and discrete diffusion.',
+  'The question behind most of my work is how much computation a problem actually needs. A large general model often fails, or wastes effort, where the problem has structure that the model does not use. In each work I look for that structure and build it into a smaller or simpler model.',
+  'So far I have studied this on text in images. In [stone inscriptions](/research/inscription-binarization/), the structure is the size of the characters: fixed-size patches fail, and patches sized from the character height raise the F-measure by 6.4 points with the same network. In [EpiSAM](/research/episam/), it is the neighbouring characters: predicting a character together with its left and right neighbours resolves ambiguous boundaries, and gains 6.5 IoU points over vanilla SAM-H. [Patram-Bench](/research/patram-bench/) is the other side of the question. It measures where 29 vision-language models fall short on Indian documents, and it shows that multilingual models are still anchored to English. In [Cognita-Mini](/projects/cognita-mini/), the structure is the script: on Odia text the stock Qwen3 tokenizer needs 8.6× as many tokens as a tokenizer trained for it.',
+  'My current work, under Efficiency below, asks the same question about inference in vision and language models. I also follow work on visual representation learning, world models and discrete diffusion.',
 ] as const;
 
 /** The first theme lists the papers whose `theme` matches this heading. */
 export const paperTheme = 'Text in difficult images';
 
-/** The quiet block after Background that offers the plain-text summary (/llms.txt). */
+/** The quiet block at the end of the page that offers the plain-text summary (/llms.txt). */
 export const summaryFile = {
   text: 'A plain-text summary of this site for language models.',
 };
@@ -41,7 +42,7 @@ export const efficiency = {
   smallModels: {
     before: 'I also build small models from scratch.',
     project: 'cognita-mini',
-    after: 'is a 167M-parameter language model for English, Odia and Dogri.',
+    after: 'is a 167M-parameter language model for English and Odia, with a small share of Dogri.',
   },
 };
 
