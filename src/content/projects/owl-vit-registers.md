@@ -23,7 +23,7 @@ figures:
 
 ## Problem
 
-OWL-ViT and OWLv2 make each patch token predict a box and a class. The quality of each patch token matters directly. Darcet et al. (2023) show that large ViTs use background patches for global computation. This leaves high-norm artifact tokens in the feature map. Their remedy is a small set of learnable tokens called registers. This project tests if registers can be added to a pretrained open-vocabulary detector.
+OWL-ViT and OWLv2 make each patch token predict a box and a class. The quality of each patch token matters directly. Darcet et al. (2023) show that large ViTs use background patches for global computation. This leaves high-norm artifact tokens in the feature map. Their remedy is a small set of learnable tokens called registers. This project tests whether registers can be added to a pretrained open-vocabulary detector.
 
 ## Approach
 

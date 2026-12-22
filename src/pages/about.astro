@@ -36,7 +36,6 @@ const toc = [
     <DetailSection id={ids.background} title={sectionTitles.background}>
       <Background text={background} portrait={portrait} portraitAlt={site.portraitAlt} />
     </DetailSection>
-    <CopySummary text={summaryFile.text} />
     <DetailSection id={ids.research} title={sectionTitles.research}>
       <ResearchThemes
         intro={researchIntro}
@@ -56,5 +55,6 @@ const toc = [
     <DetailSection id={ids.beyond} title={sectionTitles.beyond}>
       <Prose paragraphs={[beyond]} />
     </DetailSection>
+    <CopySummary text={summaryFile.text} />
   </DetailLayout>
 </BaseLayout>

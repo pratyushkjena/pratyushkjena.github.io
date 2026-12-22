@@ -11,6 +11,7 @@ authors:
   - { name: Ravi Kiran Sarvadevabhatla }
 venue: ICVGIP 2025
 venueName: Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP 2025)
+presentation: Oral
 year: 2025
 role: [First author]
 award: Runner-up, Best Oral Paper Award
@@ -22,7 +23,7 @@ links:
   - { label: Project, url: "https://ihdia.iiit.ac.in/shilalekhya-binarization/" }
   - { label: Code, url: "https://github.com/ihdia/shilalekhya-binarization" }
 tldr: We size each training patch from the characters in the inscription image. An Attention U-Net trained with these patches binarizes badly worn stone inscriptions. The model generalizes zero-shot to scripts that are absent from training.
-about: Fixed-size patches fail on stone inscriptions because the character size changes from one image to the next. We set the patch size from the estimated character height. An Attention U-Net trained on these patches binarizes badly worn inscriptions. The model trains on one Indic script and generalizes zero-shot to other scripts. The paper was a runner-up for the Best Oral Paper Award.
+about: Fixed-size patches fail on stone inscriptions because the character size changes from one image to the next. We set the patch size from the estimated character height. With the same Attention U-Net, the F-measure on the test set is 66.03 with our patching and 59.68 with DocEnTr patching. The model trains on one Indic script. Zero-shot on other scripts, the F-measure is 39.68 against 15.84. The paper was a runner-up for the Best Oral Paper Award.
 contribution: "I am the first author, and I led this work. I led the development of the character-context-aware patching strategy. This strategy sets the size of each training patch from the characters in the image. I presented the paper as an oral talk at ICVGIP 2025."
 figures:
   - src: ../../assets/figures/inscription-binarization/patches.png
@@ -42,11 +43,17 @@ figures:
     alt: "Two crops of stone inscriptions, each shown as seven panels: the inscription, the ground truth, our result, and the results of NAF-DPM, FCN, Otsu and Sauvola."
     caption: Binarization results for two inscription crops. The columns are the inscription, the ground truth, our result, NAF-DPM, FCN, Otsu and Sauvola.
     credit: { text: "Adapted from Jena et al., ICVGIP 2025", license: CC BY 4.0, url: "https://creativecommons.org/licenses/by/4.0/" }
+  - src: ../../assets/figures/inscription-binarization/zero-shot.png
+    after: Result
+    thumbnail: true
+    alt: "Four photographs of inscriptions. In each one, the predicted binary map is drawn in green over the letters."
+    caption: Zero-shot results on Indic and Byzantine-era Medieval Greek inscriptions. The predicted binary maps are overlaid on the inscriptions.
+    credit: { text: "Figure from Jena et al., ICVGIP 2025", license: CC BY 4.0, url: "https://creativecommons.org/licenses/by/4.0/" }
   - src: ../../assets/figures/inscription-binarization/award-ceremony.jpg
     after: Award
     kind: photo
     alt: Three people stand on a stage and hold a certificate. The screen behind them shows the Oral Paper Runner-Up Award certificate with the paper title and the author names.
-    caption: The award ceremony at ICVGIP 2025. The screen shows the certificate.
+    caption: 'The award ceremony at ICVGIP 2025. The screen shows the certificate. The subtitle on the certificate is "A Spatially-Adaptive Patching Strategy for Binarization". The subtitle of the published paper is "A Character-Context-Aware Patching Strategy for Binarization".'
 ---
 
 ## Problem

@@ -7,7 +7,7 @@
 
 export const facts = {
   summary:
-    'Pratyush Jena is a researcher in computer vision and machine learning at CVIT, IIIT Hyderabad. He works on visual text understanding and on efficient inference in vision and language models. He plans to pursue a PhD.',
+    'Pratyush Jena is a researcher in computer vision and machine learning at CVIT, IIIT Hyderabad. He works on visual text understanding and on efficient inference in vision and language models. He is looking for a PhD position that starts after he graduates in 2027.',
   /** The ORCID line explains what the identifier is for. */
   orcidNote: 'The ORCID identifies him among people with the same name.',
   position: [
@@ -20,7 +20,10 @@ export const facts = {
     'Why models fail, and how much computation a problem needs.',
     'Visual text understanding: stone inscriptions and Indian-language documents.',
     'Efficient inference in vision and language models.',
-    'Also interested in visual representation learning, world models and discrete diffusion.',
+    'Also follows work on visual representation learning, world models and discrete diffusion.',
   ],
-  lookingFor: ['PhD positions in efficient vision and language models.'],
+  lookingFor: [
+    'A PhD position that starts after he graduates in 2027.',
+    'Vision-language models are the setting he knows best. The research question matters more to him than the domain.',
+  ],
 };

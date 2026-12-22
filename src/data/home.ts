@@ -1,17 +1,18 @@
 /**
  * Homepage copy that is not part of a paper or project entry.
  * Text inside {{ }} stays on one line. Text inside [[ ]] stays on one line
- * on phones narrower than 400px only (see src/lib/typeset.ts).
+ * on phones narrower than 400px only. [label](address) makes a link (see src/lib/typeset.ts).
  */
 
-/** The two paragraphs under the statement. */
+/** The paragraphs under the statement: the question, the evidence from the papers, the position. */
 export const intro = [
-  'I often find that studying where a model fails gives me more insight into its workings than studying where it performs well. A question that interests me is how much computation is actually necessary to solve a given problem. Can we make reasonable assumptions about the structure of the problem and design architectures that exploit them?',
-  'I am a fifth-year student at IIIT Hyderabad. I do research at the Center for Visual [[Information Technology (CVIT)]] with {{Ravi Kiran Sarvadevabhatla.}} Since January 2026 I am also a research intern at BharatGen. Much of my work so far has been on visual text understanding. More recently, I have been working on efficient inference in vision and language models.',
+  'The question I keep returning to is how much computation a problem actually needs. Where does a large general model fail or waste effort, and what structure of the problem can a smaller model use instead?',
+  'So far I have studied this on text in images. On [eroded stone inscriptions](/research/inscription-binarization/), setting the patch size from the character height raised the {{F-measure}} of binarization by 6.4 points with the same network. In [EpiSAM](/research/episam/), predicting each character together with its neighbours gained 6.5 IoU points over vanilla {{SAM-H.}} In [Patram-Bench](/research/patram-bench/), we evaluated 29 vision-language models on Indian documents and found that multilingual models are still anchored to English. My current work is on efficient inference in vision and language models.',
+  'I am a fifth-year student at IIIT Hyderabad. I do research at the Center for Visual [[Information Technology (CVIT)]] with {{[Ravi Kiran Sarvadevabhatla](https://ravika.github.io/).}} I have also been a research intern at [BharatGen](https://bharatgen.com/) since January 2026.',
 ] as const;
 
 export const availability =
-  'I plan to pursue a PhD. I want to hear from groups that work on efficient vision and language models.';
+  'I am looking for a PhD position that starts after I graduate in 2027. Vision-language models are the setting I know best, but I care more about the question than the domain.';
 
 export interface GlanceItem {
   label: string;
@@ -30,17 +31,18 @@ export const glance: GlanceItem[] = [
     label: 'Education',
     lines: ['B.Tech and MS by Research in {{Computer Science,}} {{IIIT Hyderabad,}} {{2022 to 2027.}}'],
   },
-  { label: 'Recognition', lines: ['{{Runner-up,}} Best Oral Paper Award, {{ICVGIP 2025.}}'] },
+  {
+    label: 'Recognition',
+    lines: ['{{Runner-up,}} Best Oral Paper Award, {{ICVGIP 2025.}}', 'All India Rank 51, {{UGEE 2022.}}'],
+  },
   {
     label: 'Interests',
     inline: true,
     lines: [
       'Computer vision.',
+      'Vision-language models.',
       'Visual text understanding.',
       'Efficient inference.',
-      'Visual representation learning.',
-      'World models.',
-      'Discrete diffusion.',
     ],
   },
 ];

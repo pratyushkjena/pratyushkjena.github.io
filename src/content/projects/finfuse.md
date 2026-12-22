@@ -16,12 +16,12 @@ charts:
     thumbnail: true
     alt: "Dot plot of the accuracy of the 20 models, in four groups, on an axis from 0.45 to 0.56 with a line at chance, 0.50. Eight models are below chance. The best model, LSTM embeddings with BERT Base text features, reaches 0.5477."
     caption: Accuracy of each model on the test set. The line marks chance, 0.50. The values are from the project README.
-tldr: FinFuse tests if news text helps to predict the daily direction of a stock price. It compares stock-only models, text-only models and fused models. All 20 models stay close to chance.
+tldr: FinFuse tests whether news text helps to predict the daily direction of a stock price. It compares stock-only models, text-only models and fused models. All 20 models stay close to chance.
 ---
 
 ## Problem
 
-The task is to predict if a stock closes higher or lower on the next trading day. The inputs are historical stock data and financial news.
+The task is to predict whether a stock closes higher or lower on the next trading day. The inputs are historical stock data and financial news.
 
 ## Approach
 

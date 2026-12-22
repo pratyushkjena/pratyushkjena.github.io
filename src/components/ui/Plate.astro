@@ -1,10 +1,10 @@
 ---
 /**
  * A figure on a mat. `detail` and `narrow` plates carry their caption and credit;
- * a `thumb` plate is the fixed-size picture in project lists and has no caption.
+ * a `thumb` plate is the fixed-size picture in the paper and project lists and has no caption.
  * Diagrams are contained in their box, never cropped.
- * A `thumb` plate without a figure shows `tile` (the project name) set on the mat instead,
- * so a project with no picture keeps the same row shape.
+ * A `thumb` plate without a figure shows `tile` (the short name) set on the mat instead,
+ * so an entry with no picture keeps the same row shape.
  * Without a figure or a tile, the plate holds what is in its slot (a drawn chart) on the same mat.
  */
 import Picture from './Picture.astro';
@@ -69,7 +69,7 @@ const thumb = layout === 'thumb';
   {!thumb && (
     <figcaption class="caption">
       <Fragment set:html={prose(figure.caption)} />
-      {figure.credit && <span class="credit">{figure.credit.text} <span class="nw">(<a href={figure.credit.url}>{figure.credit.license}</a>).</span></span>}
+      {figure.credit && <span class="credit">{figure.credit.text}{' '}<span class="nw">(<a href={figure.credit.url}>{figure.credit.license}</a>).</span></span>}
     </figcaption>
   )}
 </figure>

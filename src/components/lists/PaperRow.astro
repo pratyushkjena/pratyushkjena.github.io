@@ -1,11 +1,15 @@
 ---
-/** One paper: venue (and "Poster") on the left; title, authors, role, summary and links on the right. */
+/**
+ * One paper: its picture on the left (a thumbnail figure, else its short name on a tile);
+ * venue (and how it was presented), title, authors, role, summary and links on the right.
+ */
 import ListRow from './ListRow.astro';
 import RowTitle from './RowTitle.astro';
 import Authors from '../detail/Authors.astro';
 import LinkRow from '../ui/LinkRow.astro';
+import Plate from '../ui/Plate.astro';
 import { labels } from '../../config/site';
-import { contributionUrl, hasEqualContribution, paperUrl, venueLine, type Paper } from '../../lib/content';
+import { contributionUrl, hasEqualContribution, paperUrl, thumbnail, venueLine, type Paper } from '../../lib/content';
 import { keepTogether, metaList, noBreak, prose } from '../../lib/typeset';
 
 interface Props {
@@ -15,6 +19,7 @@ interface Props {
 const { paper, headingLevel } = Astro.props;
 const d = paper.data;
 const id = `${paper.id}-title`;
+const thumb = thumbnail(paper);
 const venueHtml = metaList(venueLine(paper).map(noBreak));
 const contribution = contributionUrl(paper);
 const roleHtml = metaList([
@@ -22,8 +27,11 @@ const roleHtml = metaList([
   d.award ? `<span class="award">${keepTogether(d.award, d.nowrap)}</span>` : '',
 ]);
 ---
-<ListRow aside="label" labelledby={id}>
-  <p slot="aside" class="venue" set:html={venueHtml} />
+<ListRow aside="thumb" labelledby={id}>
+  <div slot="aside">
+    {thumb ? <Plate figure={thumb} layout="thumb" /> : <Plate layout="thumb" tile={d.shortTitle} />}
+  </div>
+  <p class="venue" set:html={venueHtml} />
   <RowTitle id={id} level={headingLevel} href={paperUrl(paper)} html={keepTogether(d.title, d.nowrap)} />
   <Authors authors={d.authors} />
   <p class="label" set:html={roleHtml} />
