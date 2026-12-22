@@ -33,7 +33,10 @@ const PUBLIC_GUARDS = [
   { name: 'home-path', text: decode('L2hvbWUv'), pathStart: true },
   { name: 'internal-network', text: decode('MTAuNC4='), lockExempt: true },
   { name: 'mail-host', text: decode('Z21haWw=') },
-  { name: 'build-tool-tag', text: decode('Z2VuZXJhdG9y'), lockExempt: true },
+  // The meta tag that names the build tool, and the value that fills it. Only these: the plain word is
+  // ordinary text (the EpiSAM figure has a "prompt generator").
+  { name: 'build-tool-tag', text: decode('bmFtZT0iZ2VuZXJhdG9yIg==') },
+  { name: 'build-tool-value', text: decode('QXN0cm8uZ2VuZXJhdG9y') },
 ];
 
 /**

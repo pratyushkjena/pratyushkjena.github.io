@@ -20,7 +20,13 @@ links:
   - { label: Project, url: "https://ihdia.iiit.ac.in/episam/" }
   - { label: Code, url: "https://github.com/ihdia/episam/" }
   - { label: Dataset, url: "https://ihdia.iiit.ac.in/episam/dataset.html" }
-figuresNote: { text: Figures are on the project page., url: "https://ihdia.iiit.ac.in/episam/" }
+figuresNote: { text: More figures are on the project page., url: "https://ihdia.iiit.ac.in/episam/" }
+figures:
+  - src: ../../assets/figures/episam/architecture.jpg
+    after: Approach
+    thumbnail: true
+    alt: "Architecture diagram of EpiSAM in five numbered steps. A binarizer turns the inscription image into a binary image. A prompt generator samples foreground points and bounding boxes from the binary image. The image encoder and the prompt encoder of SAM are frozen, and they give the image embedding and the prompt tokens. A trainable neighbour-aware decoder predicts three masks: the target character, its left neighbour and its right neighbour. Each mask is compared with its ground truth, and overlap losses connect the target mask to each neighbour mask."
+    caption: "The EpiSAM architecture. A prompt generator makes point and box prompts from the binarized image. The image encoder and the prompt encoder of SAM are frozen. The neighbour-aware decoder is trained. It predicts the target character together with its left and right neighbours. Figure from the EpiSAM paper."
 tldr: EpiSAM segments individual characters in eroded inscriptions. The SAM-based model predicts each character together with its left and right neighbours. We release a densely annotated character-level dataset with the model.
 about: Binarization gives pixels. Epigraphic analysis needs characters. EpiSAM segments each character in an eroded inscription. The model predicts the target character together with its left and right neighbours. This context resolves ambiguous boundaries. EpiSAM reaches a per-character IoU of 66.46, against 59.99 for vanilla SAM-H. We also released dense character annotations for 148 inscription images.
 contribution: "Arnav Sharma and I contributed equally to this paper. I co-developed the segmentation method. The method is based on SAM, and it predicts each character together with its left and right neighbours."
