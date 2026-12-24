@@ -11,8 +11,13 @@ export const intro = [
   'I am a fifth-year student at IIIT Hyderabad. I do research at the Center for Visual [[Information Technology (CVIT)]] with {{[Ravi Kiran Sarvadevabhatla](https://ravika.github.io/).}} I have also been a research intern at [BharatGen](https://bharatgen.com/) since January 2026.',
 ] as const;
 
-export const availability =
-  'I am looking for a PhD position that starts after I graduate in 2027. Vision-language models are the setting I know best, but I care more about the question than the domain.';
+/**
+ * The paragraph under the introduction that says what the owner is looking for.
+ * It is off: an empty string shows nothing. To show it again, delete the line with the empty string and uncomment the two lines under it.
+ */
+export const availability = '';
+// export const availability =
+//   'I am looking for a PhD position that starts after I graduate in 2027. Vision-language models are the setting I know best, but I care more about the question than the domain.';
 
 export interface GlanceItem {
   label: string;

@@ -19,6 +19,7 @@ interface Props {
   statement: readonly string[];
   /** One or more paragraphs. */
   intro: readonly string[];
+  /** Empty: the paragraph is not shown. */
   availability: string;
   about: { label: string; href: string };
   portrait: ImageMetadata;
@@ -32,7 +33,7 @@ const { name, roleLine, statement, intro, availability, about, portrait, portrai
   <p class="role" set:html={typeset(roleLine)} />
   <p class="statement">{statement.map((line, i) => (<>{i > 0 && ' '}<span class="line" set:html={typeset(line)} /></>))}</p>
   <div class="intro">{intro.map((p) => <p set:html={typeset(p)} />)}</div>
-  <p class="availability">{availability}</p>
+  {availability && <p class="availability">{availability}</p>}
   <p class="about"><ArrowLink href={about.href}>{about.label}</ArrowLink></p>
   <div class="links"><ProfileLinks variant="hero" /></div>
   <div class="aside">
